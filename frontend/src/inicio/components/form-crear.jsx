@@ -1,0 +1,38 @@
+export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
+  async function crearSala(e) {
+    e.preventDefault();
+    const respuesta = await fetch("http://127.0.0.1:5000/api/salas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre }),
+    });
+    const datos = await respuesta.json();
+    if (respuesta.ok) sala(datos);
+    else setearError(datos.error);
+  }
+  return (
+    <div>
+      <form
+        className="flex flex-col mt-12 items-center justify-center"
+        onSubmit={(e) => crearSala(e)}
+      >
+        <div className="flex flex-col gap-2">
+          <label htmlFor="" className="w-full text-zinc-400">
+            Nombre
+          </label>
+          <input
+            id="nombre"
+            type="text"
+            className="input-style"
+            placeholder="Escribe tu nombre"
+            onChange={(e) => nombreCrear(e.target.value)}
+          />
+        </div>
+
+        <button className="bg-blue-500 text-white px-10 py-2 transition ease-in mt-10 rounded-xl hover:cursor-pointer hover:scale-105 hover:bg-blue-800">
+          Crear sala
+        </button>
+      </form>
+    </div>
+  );
+}

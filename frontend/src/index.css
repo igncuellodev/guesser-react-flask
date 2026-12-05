@@ -1,0 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
+@import "tailwindcss";
+
+* {
+  font-family: "Lexend";
+}
+
+@utility input-style {
+  @apply bg-zinc-800 border border-zinc-800 w-100 rounded-2xl placeholder:text-zinc-600 p-4 focus:outline-none focus:border-zinc-700 text-white;
+}
