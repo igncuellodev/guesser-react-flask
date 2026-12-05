@@ -27,7 +27,11 @@ def sala():
     }
 
     salas[sala["codigo"]] = sala
-    print(salas)
+
+    imprimir_salas = salas.values()
+
+    for sala in imprimir_salas:
+        print(sala)
 
 
     return sala

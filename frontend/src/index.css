@@ -20,3 +20,7 @@
 @utility button-base-deactivate {
   @apply bg-zinc-800 text-zinc-500 w-[50%] rounded-xl hover:cursor-pointer hover:bg-zinc-900 transition ease-in;
 }
+
+@utility app-wrapper {
+  @apply w-full min-h-screen flex justify-center items-center;
+}
