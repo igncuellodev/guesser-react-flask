@@ -29,9 +29,7 @@ export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
           />
         </div>
 
-        <button className="bg-blue-500 text-white px-10 py-2 transition ease-in mt-10 rounded-xl hover:cursor-pointer hover:scale-105 hover:bg-blue-800">
-          Crear sala
-        </button>
+        <button className="button-base-100">Crear sala</button>
       </form>
     </div>
   );

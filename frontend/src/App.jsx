@@ -33,9 +33,7 @@ export default function App() {
               <button
                 onClick={() => setCrearPartida(true)}
                 className={
-                  creaPartida
-                    ? "bg-blue-500 w-[50%] py-2 rounded-xl text-white"
-                    : "bg-zinc-800 text-zinc-500 w-[50%] py-2 rounded-xl"
+                  creaPartida ? "button-base-50" : "button-base-deactivate"
                 }
               >
                 Crear partida
@@ -43,9 +41,7 @@ export default function App() {
               <button
                 onClick={() => setCrearPartida(false)}
                 className={
-                  creaPartida
-                    ? "bg-zinc-800 text-zinc-500 w-[50%] py-2 rounded-xl"
-                    : "bg-blue-500 w-[50%] py-2 rounded-xl text-white "
+                  creaPartida ? "button-base-deactivate" : "button-base-50"
                 }
               >
                 Unirse a partida

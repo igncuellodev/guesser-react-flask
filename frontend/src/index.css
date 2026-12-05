@@ -8,3 +8,15 @@
 @utility input-style {
   @apply bg-zinc-800 border border-zinc-800 w-100 rounded-2xl placeholder:text-zinc-600 p-4 focus:outline-none focus:border-zinc-700 text-white;
 }
+
+@utility button-base-100 {
+  @apply bg-blue-500 w-full text-white px-10 py-3 transition ease-in mt-10 rounded-xl hover:cursor-pointer hover:scale-105 hover:bg-blue-800;
+}
+
+@utility button-base-50 {
+  @apply bg-blue-500 w-[50%] text-white py-2 transition ease-in rounded-xl;
+}
+
+@utility button-base-deactivate {
+  @apply bg-zinc-800 text-zinc-500 w-[50%] rounded-xl hover:cursor-pointer hover:bg-zinc-900 transition ease-in;
+}
