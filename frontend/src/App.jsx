@@ -1,6 +1,7 @@
 import { useState } from "react";
 import FormCrear from "./inicio/components/form-crear";
 import FormUnirse from "./inicio/components/from-unirse";
+import ActionSlection from "./inicio/components/action-selection";
 
 export default function App() {
   const [sala, setSala] = useState();
@@ -29,25 +30,10 @@ export default function App() {
           </div>
         ) : (
           <div className="mt-10 min-h-fit bg-zinc-900 p-10 rounded-3xl border border-zinc-800">
-            <div className="bg-zinc-800 mb-5 p-2 flex gap-4 rounded-2xl border border-zinc-700">
-              <button
-                onClick={() => setCrearPartida(true)}
-                className={
-                  creaPartida ? "button-base-50" : "button-base-deactivate"
-                }
-              >
-                Crear partida
-              </button>
-              <button
-                onClick={() => setCrearPartida(false)}
-                className={
-                  creaPartida ? "button-base-deactivate" : "button-base-50"
-                }
-              >
-                Unirse a partida
-              </button>
-            </div>
-
+            <ActionSlection
+              accion={creaPartida}
+              activarAccion={setCrearPartida}
+            />
             {creaPartida ? (
               <FormCrear
                 sala={setSala}
