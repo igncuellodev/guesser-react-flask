@@ -1,7 +1,7 @@
 import { useState } from "react";
-import FormCrear from "./inicio/components/form-crear";
-import FormUnirse from "./inicio/components/from-unirse";
-import ActionSlection from "./inicio/components/action-selection";
+import FormCrear from "./inicio/components/forms/form-crear";
+import FormUnirse from "./inicio/components/forms/from-unirse";
+import ActionSlection from "./inicio/components/selections/action-selection";
 
 export default function App() {
   const [sala, setSala] = useState();
