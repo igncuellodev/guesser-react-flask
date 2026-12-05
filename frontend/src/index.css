@@ -10,11 +10,15 @@
 }
 
 @utility button-base-100 {
-  @apply bg-blue-500 w-full text-white px-10 py-3 transition ease-in mt-10 rounded-xl hover:cursor-pointer hover:scale-105 hover:bg-blue-800;
+  @apply button-base w-full transition ease-in mt-10 hover:cursor-pointer hover:scale-105 hover:bg-blue-800;
 }
 
 @utility button-base-50 {
-  @apply bg-blue-500 w-[50%] text-white py-2 transition ease-in rounded-xl;
+  @apply button-base w-[50%];
+}
+
+@utility button-base {
+  @apply bg-blue-500 text-white py-3 transition ease-in rounded-xl;
 }
 
 @utility button-base-deactivate {

@@ -1,10 +1,7 @@
 export default function FormUnirse() {
   return (
     <div>
-      <form
-        className="flex flex-col mt-12 items-center justify-center gap-4"
-        onSubmit={(e) => crearSala(e)}
-      >
+      <form className="flex flex-col mt-12 items-center justify-center gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="" className="w-full text-zinc-400">
             Nombre
@@ -14,7 +11,6 @@ export default function FormUnirse() {
             type="text"
             className="input-style"
             placeholder="Escribe tu nombre"
-            onChange={(e) => nombreCrear(e.target.value)}
           />
         </div>
 
@@ -27,7 +23,6 @@ export default function FormUnirse() {
             type="text"
             className="input-style"
             placeholder="Escribe el código de la sala"
-            onChange={(e) => nombreCrear(e.target.value)}
           />
         </div>
 
