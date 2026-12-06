@@ -1,7 +1,6 @@
 import { useState } from "react";
-
-export default function FormUnirse() {
-  const [data, setData] = useState();
+import SalaView from "../sections/sala";
+export default function FormUnirse({ sala }) {
   const [codigo, setCodigo] = useState();
   const [nombre, setNombre] = useState();
   const [error, setError] = useState();
@@ -17,8 +16,11 @@ export default function FormUnirse() {
       },
     );
     const datos = await respuesta.json();
-    if (respuesta.ok) setData(datos);
-    else setError(datos.error);
+    if (respuesta.ok) sala(datos);
+    else {
+      setError(datos.error);
+      return alert("No existe la sala con el código que introdujiste");
+    }
   }
 
   return (

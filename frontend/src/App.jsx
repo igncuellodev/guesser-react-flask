@@ -33,7 +33,7 @@ export default function App() {
                 error={setError}
               />
             ) : (
-              <FormUnirse />
+              <FormUnirse sala={setSala} />
             )}
           </div>
         )}
