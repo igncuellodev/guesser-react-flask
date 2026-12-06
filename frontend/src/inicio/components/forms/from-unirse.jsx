@@ -1,7 +1,32 @@
+import { useState } from "react";
+
 export default function FormUnirse() {
+  const [data, setData] = useState();
+  const [codigo, setCodigo] = useState();
+  const [nombre, setNombre] = useState();
+  const [error, setError] = useState();
+
+  async function unirseSala(e) {
+    e.preventDefault();
+    const respuesta = await fetch(
+      `http://127.0.0.1:5000/api/salas/${codigo}/jugadores`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre }),
+      },
+    );
+    const datos = await respuesta.json();
+    if (respuesta.ok) setData(datos);
+    else setError(datos.error);
+  }
+
   return (
     <div>
-      <form className="flex flex-col mt-12 items-center justify-center gap-4">
+      <form
+        className="flex flex-col mt-12 items-center justify-center gap-4"
+        onSubmit={(e) => unirseSala(e)}
+      >
         <div className="flex flex-col gap-2">
           <label htmlFor="" className="w-full text-zinc-400">
             Nombre
@@ -11,6 +36,7 @@ export default function FormUnirse() {
             type="text"
             className="input-style"
             placeholder="Escribe tu nombre"
+            onChange={(e) => setNombre(e.target.value)}
           />
         </div>
 
@@ -19,10 +45,11 @@ export default function FormUnirse() {
             Código
           </label>
           <input
-            id="nombre"
+            id="codigo"
             type="text"
             className="input-style"
             placeholder="Escribe el código de la sala"
+            onChange={(e) => setCodigo(e.target.value)}
           />
         </div>
 

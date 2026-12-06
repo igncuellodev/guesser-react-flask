@@ -10,8 +10,6 @@ export default function App() {
   const [nombre, setNombre] = useState("");
   const [creaPartida, setCrearPartida] = useState(true);
 
-  console.log(sala);
-
   return (
     <section className="app-wrapper">
       <div className="flex flex-col w-full min-h-screen justify-center items-center">

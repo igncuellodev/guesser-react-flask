@@ -39,8 +39,21 @@ def sala():
 
 @app.post("/api/salas/<codigo>/jugadores")
 def agregar_jugador(codigo):
-    print("Estoy funcionando correctamente")
-    return codigo
+    
+    codigotransformado = {"codigo":codigo}
+
+    if codigo.lower() in salas:
+            data_unirse = request.get_json()
+            nombre = data_unirse["nombre"]
+            salas[codigo.lower()]["jugadores"].append(nombre)
+            print(salas)
+            return codigotransformado
+
+    if codigo.lower() not in salas:
+        print("Error")
+        return {"error": "No se puede"}
+
+
 
 
     

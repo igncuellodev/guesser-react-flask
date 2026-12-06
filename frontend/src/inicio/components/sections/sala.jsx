@@ -22,17 +22,23 @@ export default function SalaView({ sala, setSala }) {
           <div className="flex items-center gap-4">
             <h1 className="text-2xl font-bold text-zinc-700">Jugadores</h1>
             <span className="text-zinc-300 bg-zinc-900 px-4 py-2 rounded-xl border border-zinc-800">
-              {jugadores.length} jugador
+              {jugadores.length}
+              {jugadores.length > 1 ? " jugadores" : " jugador"}
             </span>
           </div>
 
-          <ul className="w-full flex flex-col mt-12">
+          <ul className="w-full flex flex-col mt-12 gap-4">
             {jugadores.map((jugador) => (
               <li
-                key={jugadores.length}
-                className="w-full flex text-white font-bold bg-zinc-900 p-6 rounded-xl border border-zinc-800"
+                key={jugador}
+                className="w-full bg-zinc-900 p-6 rounded-xl border border-zinc-800"
               >
-                {jugador}
+                <div className="flex w-full justify-between">
+                  <p className=" text-white font-bold">{jugador}</p>
+                  {jugador === sala.anfitrion && (
+                    <span className="text-yellow-500">★ Anfitrion</span>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
