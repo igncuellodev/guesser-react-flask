@@ -6,8 +6,8 @@ export default function SalaView({ sala, setSala }) {
       <div className="text-center w-full max-w-5xl py-10">
         <div className="flex justify-between items-center">
           <p className="text-zinc-600">
-            Sala:{" "}
-            <span className="font-bold text-2xl text-white">{sala.codigo}</span>
+            Código sala:
+            <span className="font-bold text-2xl text-white">{` ${sala.codigo}`}</span>
           </p>
 
           <button
@@ -31,12 +31,18 @@ export default function SalaView({ sala, setSala }) {
             {jugadores.map((jugador) => (
               <li
                 key={jugador}
-                className="w-full bg-zinc-900 p-6 rounded-xl border border-zinc-800"
+                className="w-full bg-zinc-900 p-4 rounded-xl border border-zinc-800"
               >
-                <div className="flex w-full justify-between">
-                  <p className=" text-white font-bold">{jugador}</p>
+                <div className="flex w-full justify-between items-center">
+                  <span className="flex gap-4 items-center">
+                    <span className="text-white bg-zinc-950 px-4 py-2 rounded-xl border border-zinc-800 font-bold">
+                      {jugador.charAt(0)}
+                    </span>
+                    <p className=" text-white font-bold text-lg">{jugador}</p>
+                  </span>
+
                   {jugador === sala.anfitrion && (
-                    <span className="text-yellow-500">★ Anfitrion</span>
+                    <span className="text-yellow-500">★ Anfitrión</span>
                   )}
                 </div>
               </li>
