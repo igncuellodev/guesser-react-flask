@@ -44,13 +44,22 @@ def agregar_jugador(codigo):
             nombre = data_unirse["nombre"]
             salas[codigo.lower()]["jugadores"].append(nombre)
             print(salas)
-            return salas[codigo]
+            return salas[codigo], 200
 
     if codigo.lower() not in salas:
         print("Error")
         return {"Error":"No existe la sala con el códgo que introdujiste"}, 404
 
 
+@app.get("/api/salas/<codigo>/jugadores")
+def traer_jugadores(codigo):
+     sala = salas.get(codigo.strip().lower())
+
+     if sala == "":
+          return{
+               "error": "esa sala no existe"
+          }
+     return sala, 200
 
 
     

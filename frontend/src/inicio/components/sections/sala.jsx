@@ -1,5 +1,19 @@
+import { useEffect } from "react";
+
 export default function SalaView({ sala, setSala }) {
   const jugadores = sala.jugadores;
+
+  useEffect(() => {
+    if (!sala) return;
+    const timer = setTimeout(async () => {
+      const response = await fetch(
+        `http://127.0.0.1:5000/api/salas/${sala.codigo}/jugadores`,
+      );
+      const responseBody = await response.json();
+      setSala(responseBody);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [sala]);
 
   return (
     <section className="w-full min-h-screen flex justify-center">
