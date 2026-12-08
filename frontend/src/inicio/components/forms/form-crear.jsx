@@ -1,3 +1,5 @@
+import ModeSelection from "../selections/mode-selection";
+
 export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
   async function crearSala(e) {
     e.preventDefault();
@@ -28,7 +30,6 @@ export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
             onChange={(e) => nombreCrear(e.target.value)}
           />
         </div>
-
         <button className="button-base-100">Crear sala</button>
       </form>
     </div>

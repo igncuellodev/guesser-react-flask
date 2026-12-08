@@ -29,7 +29,16 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
             anfitrion={nombreAnfitrion}
           />
         </div>
-        {nombreAnfitrion ? <ModeSelection /> : ""}
+
+        {nombreAnfitrion === sala.anfitrion && (
+          <div className="w-full flex flex-col border border-zinc-800 bg-zinc-900 p-10 rounded-2xl">
+            <h2 className="w-full flex mb-10 text-zinc-300 text-2xl">
+              Configuración de la partida
+            </h2>
+
+            <ModeSelection />
+          </div>
+        )}
       </div>
     </section>
   );
