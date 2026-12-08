@@ -7,10 +7,7 @@ export default function LobbyNavbar({ sala, setSala }) {
           <span className="font-bold text-2xl text-white">{` ${sala.codigo}`}</span>
         </p>
 
-        <button
-          onClick={() => setSala()}
-          className="button-base px-10 hover:cursor-pointer hover:scale-105 hover:bg-blue-800"
-        >
+        <button onClick={() => setSala()} className="button-base-red">
           Salir
         </button>
       </div>
