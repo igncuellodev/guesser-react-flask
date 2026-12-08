@@ -1,8 +1,6 @@
 import { useState } from "react";
-import SalaView from "../sections/sala";
-export default function FormUnirse({ sala }) {
+export default function FormUnirse({ sala, nombre, setearNombreJugador }) {
   const [codigo, setCodigo] = useState();
-  const [nombre, setNombre] = useState();
   const [error, setError] = useState();
 
   async function unirseSala(e) {
@@ -38,7 +36,7 @@ export default function FormUnirse({ sala }) {
             type="text"
             className="input-style"
             placeholder="Escribe tu nombre"
-            onChange={(e) => setNombre(e.target.value)}
+            onChange={(e) => setearNombreJugador(e.target.value)}
           />
         </div>
 

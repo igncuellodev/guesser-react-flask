@@ -7,7 +7,8 @@ import SalaView from "./inicio/components/sections/sala";
 export default function App() {
   const [sala, setSala] = useState();
   const [error, setError] = useState("");
-  const [nombre, setNombre] = useState("");
+  const [nombreAnfitrion, setNombreAnfitrion] = useState("");
+  const [nombreJugador, setNombreJugador] = useState("");
   const [creaPartida, setCrearPartida] = useState(true);
 
   return (
@@ -18,7 +19,11 @@ export default function App() {
         )}
 
         {sala ? (
-          <SalaView sala={sala} setSala={setSala} />
+          <SalaView
+            sala={sala}
+            setSala={setSala}
+            nombreAnfitrion={nombreAnfitrion}
+          />
         ) : (
           <div className="mt-10 min-h-fit bg-zinc-900 p-10 rounded-3xl border border-zinc-800">
             <ActionSlection
@@ -28,12 +33,16 @@ export default function App() {
             {creaPartida ? (
               <FormCrear
                 sala={setSala}
-                nombreCrear={setNombre}
-                nombre={nombre}
+                nombreCrear={setNombreAnfitrion}
+                nombre={nombreAnfitrion}
                 error={setError}
               />
             ) : (
-              <FormUnirse sala={setSala} />
+              <FormUnirse
+                sala={setSala}
+                nombre={nombreJugador}
+                setearNombreJugador={setNombreJugador}
+              />
             )}
           </div>
         )}
