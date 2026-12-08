@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ListaJugadores from "../lists/lista-jugadores";
 import LobbyNavbar from "../navigations/lobby-nav";
+import ModeSelection from "../selections/mode-selection";
 
 export default function SalaView({ sala, setSala, nombreAnfitrion }) {
   const jugadores = sala.jugadores;
@@ -19,7 +20,7 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
 
   return (
     <section className="w-full min-h-screen flex flex-col items-center bg-center">
-      <div className="text-center w-full max-w-5xl py-10">
+      <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
         <LobbyNavbar sala={sala} setSala={setSala} />
         <div id="jugadores-section" className="mt-20 flex flex-col">
           <ListaJugadores
@@ -28,13 +29,8 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
             anfitrion={nombreAnfitrion}
           />
         </div>
+        {nombreAnfitrion ? <ModeSelection /> : ""}
       </div>
-
-      {nombreAnfitrion ? (
-        <h2 className="text-white text-6xl">Holaaaaaaaa Soy el anfitrion</h2>
-      ) : (
-        ""
-      )}
     </section>
   );
 }
