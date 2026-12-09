@@ -15,12 +15,19 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
       );
       const responseBody = await response.json();
       setSala(responseBody);
-    }, 3000);
+    }, 2000);
     return () => clearTimeout(timer);
   }, [sala]);
 
   if (sala.estado === "Jugando")
-    return <SalaDeJuego sala={sala} setSala={setSala} jugadores={jugadores} />;
+    return (
+      <SalaDeJuego
+        sala={sala}
+        setSala={setSala}
+        jugadores={jugadores}
+        nombreAnfitrion={nombreAnfitrion}
+      />
+    );
 
   return (
     <section className="w-full min-h-screen flex flex-col items-center bg-center">

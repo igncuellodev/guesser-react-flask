@@ -23,6 +23,7 @@ def sala():
         "codigo": secrets.token_hex(2),
         "estado": "Espera",
         "anfitrion": nombre,
+        "ronda": 1,
         "jugadores": [nombre]
     }
 
@@ -66,7 +67,12 @@ def CambiarEstado(codigo):
     print(codigo)
     salas[codigo.lower().strip()]["estado"] = "Jugando"
     return salas[codigo]
-     
+
+@app.patch("/api/salas/<codigo>/ronda")
+def AvanzarRonda(codigo):
+     salas[codigo.lower().strip()]["ronda"] += 1
+
+     return salas[codigo.lower().strip()]
 
 
     
