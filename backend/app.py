@@ -24,7 +24,7 @@ def sala():
         "estado": "Espera",
         "anfitrion": nombre,
         "ronda": 1,
-        "jugadores": [nombre]
+        "jugadores": [{"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0}]
     }
 
     salas[sala["codigo"]] = sala
@@ -40,12 +40,12 @@ def sala():
 
 @app.post("/api/salas/<codigo>/jugadores")
 def agregar_jugador(codigo):
-    if codigo.lower() in salas:
+    if codigo.lower().strip() in salas:
             data_unirse = request.get_json()
             nombre = data_unirse["nombre"]
-            salas[codigo.lower()]["jugadores"].append(nombre)
+            salas[codigo.lower().strip()]["jugadores"].append({"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0})
             print(salas)
-            return salas[codigo], 200
+            return salas[codigo.lower().strip()], 200
 
     if codigo.lower() not in salas:
         print("Error")
@@ -66,7 +66,7 @@ def traer_jugadores(codigo):
 def CambiarEstado(codigo):
     print(codigo)
     salas[codigo.lower().strip()]["estado"] = "Jugando"
-    return salas[codigo]
+    return salas[codigo.lower().strip()]
 
 @app.patch("/api/salas/<codigo>/ronda")
 def AvanzarRonda(codigo):

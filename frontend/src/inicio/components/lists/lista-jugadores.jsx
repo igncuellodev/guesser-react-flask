@@ -11,28 +11,32 @@ export default function ListaJugadores({ sala, jugadores, anfitrion }) {
       <ul className="w-full flex flex-col mt-12 gap-4">
         {jugadores.map((jugador) => (
           <li
-            key={jugador}
+            key={jugador.id}
             className="w-full bg-zinc-900 p-4 rounded-xl border border-zinc-800"
           >
             <div className="flex w-full justify-between items-center">
               <span className="flex gap-4 items-center w-full">
                 <span className="text-white bg-zinc-950 px-4 py-2 rounded-xl border border-zinc-800 font-bold">
-                  {jugador.charAt(0)}
+                  {jugador.nombre.charAt(0)}
                 </span>
 
-                {anfitrion && jugador !== sala.anfitrion ? (
+                {anfitrion && jugador.nombre !== sala.anfitrion ? (
                   <div className="flex w-full justify-between">
-                    <p className=" text-white font-bold text-lg">{jugador}</p>
+                    <p className=" text-white font-bold text-lg">
+                      {jugador.nombre}
+                    </p>
                     <button className="bg-red-500 px-4 rounded text-white">
                       Sacar
                     </button>
                   </div>
                 ) : (
-                  <p className=" text-white font-bold text-lg">{jugador}</p>
+                  <p className=" text-white font-bold text-lg">
+                    {jugador.nombre}
+                  </p>
                 )}
               </span>
 
-              {jugador === anfitrion && (
+              {jugador.nombre === anfitrion && (
                 <span className="text-yellow-500 w-full flex justify-end">
                   ★ Anfitrión
                 </span>

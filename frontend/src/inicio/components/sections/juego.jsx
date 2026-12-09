@@ -35,7 +35,7 @@ export default function SalaDeJuego({
         </div>
         <div id="cards-jugadores" className="grid grid-cols-3 gap-4">
           {jugadores.map((jugador) => (
-            <CardJugador nombre={jugador} imagen={placeholder} />
+            <CardJugador nombre={jugador.nombre} imagen={placeholder} />
           ))}
         </div>
       </div>
