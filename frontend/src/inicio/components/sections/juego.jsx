@@ -17,10 +17,10 @@ export default function SalaDeJuego({
       .then((data) => console.log(data));
   }
   return (
-    <section className="w-full min-h-screen flex flex-col items-center bg-center">
+    <section className="w-full min-h-screen flex flex-col items-center px-10">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
         <LobbyNavbar sala={sala} setSala={setSala} />;
-        <div className="w-full flex justify-between items-center">
+        <div className="w-full flex justify-between gap-4 flex-col sm:flex-row">
           <h2 className="text-white text-xl bg-zinc-900 border border-zinc-800 px-6 py-2 rounded-xl">
             Ronda {sala.ronda}
           </h2>
@@ -33,9 +33,16 @@ export default function SalaDeJuego({
             </button>
           )}
         </div>
-        <div id="cards-jugadores" className="grid grid-cols-3 gap-4">
+        <div
+          id="cards-jugadores"
+          className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+        >
           {jugadores.map((jugador) => (
-            <CardJugador nombre={jugador.nombre} imagen={placeholder} />
+            <CardJugador
+              key={jugador.id}
+              nombre={jugador.nombre}
+              imagen={placeholder}
+            />
           ))}
         </div>
       </div>
