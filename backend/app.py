@@ -61,6 +61,13 @@ def traer_jugadores(codigo):
           }
      return sala, 200
 
+@app.patch("/api/salas/<codigo>")
+def CambiarEstado(codigo):
+    print(codigo)
+    salas[codigo.lower().strip()]["estado"] = "Jugando"
+    return salas[codigo]
+     
+
 
     
 

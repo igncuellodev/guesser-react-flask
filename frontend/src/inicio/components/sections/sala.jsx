@@ -6,12 +6,6 @@ import SalaDeJuego from "./juego";
 
 export default function SalaView({ sala, setSala, nombreAnfitrion }) {
   const jugadores = sala.jugadores;
-  const [jugar, setJugar] = useState(false);
-
-  function IniciarJuego(e) {
-    e.preventDefault();
-    setJugar(true);
-  }
 
   useEffect(() => {
     if (!sala) return;
@@ -25,7 +19,7 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
     return () => clearTimeout(timer);
   }, [sala]);
 
-  if (jugar)
+  if (sala.estado === "Jugando")
     return <SalaDeJuego sala={sala} setSala={setSala} jugadores={jugadores} />;
 
   return (
@@ -46,7 +40,7 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
               Configuración de la partida
             </h2>
 
-            <ModeSelection iniciarJuego={IniciarJuego} />
+            <ModeSelection sala={sala} />
           </div>
         )}
       </div>
