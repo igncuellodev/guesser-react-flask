@@ -20,8 +20,18 @@ export default function SalaDeJuego({
     <section className="w-full min-h-screen flex flex-col items-center bg-center">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
         <LobbyNavbar sala={sala} setSala={setSala} />;
-        <div className="w-full max-w-fit px-6 py-2 flex bg-zinc-900 border border-zinc-800 rounded-xl">
-          <h2 className="text-white text-xl">Ronda {sala.ronda}</h2>
+        <div className="w-full flex justify-between items-center">
+          <h2 className="text-white text-xl bg-zinc-900 border border-zinc-800 px-6 py-2 rounded-xl">
+            Ronda {sala.ronda}
+          </h2>
+          {nombreAnfitrion === sala.anfitrion && (
+            <button
+              className="button-base px-10"
+              onClick={(e) => SiguienteRonda(e)}
+            >
+              Terminar ronda
+            </button>
+          )}
         </div>
         <div id="cards-jugadores" className="grid grid-cols-3 gap-4">
           {jugadores.map((jugador) => (
@@ -29,12 +39,6 @@ export default function SalaDeJuego({
           ))}
         </div>
       </div>
-
-      {nombreAnfitrion === sala.anfitrion && (
-        <button className="button-base-50" onClick={(e) => SiguienteRonda(e)}>
-          Terminar ronda
-        </button>
-      )}
     </section>
   );
 }

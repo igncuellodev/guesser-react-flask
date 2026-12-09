@@ -10,7 +10,7 @@
 }
 
 @utility button-base-100 {
-  @apply button-base w-full transition ease-in mt-10 cursor-pointer hover:scale-101 hover:bg-blue-800;
+  @apply button-base w-full transition ease-in mt-10;
 }
 
 @utility button-base-50 {
@@ -18,7 +18,7 @@
 }
 
 @utility button-base {
-  @apply bg-blue-500 text-white py-3 transition ease-in rounded-xl;
+  @apply bg-blue-500 text-white py-3 transition ease-in rounded-xl hover:scale-103 hover:bg-blue-800 cursor-pointer hover:text-zinc-400;
 }
 
 @utility button-base-red {
