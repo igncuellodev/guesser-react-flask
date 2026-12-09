@@ -2,9 +2,16 @@ import { useEffect, useState } from "react";
 import ListaJugadores from "../lists/lista-jugadores";
 import LobbyNavbar from "../navigations/lobby-nav";
 import ModeSelection from "../selections/mode-selection";
+import SalaDeJuego from "./juego";
 
 export default function SalaView({ sala, setSala, nombreAnfitrion }) {
   const jugadores = sala.jugadores;
+  const [jugar, setJugar] = useState(false);
+
+  function IniciarJuego(e) {
+    e.preventDefault();
+    setJugar(true);
+  }
 
   useEffect(() => {
     if (!sala) return;
@@ -17,6 +24,9 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
     }, 3000);
     return () => clearTimeout(timer);
   }, [sala]);
+
+  if (jugar)
+    return <SalaDeJuego sala={sala} setSala={setSala} jugadores={jugadores} />;
 
   return (
     <section className="w-full min-h-screen flex flex-col items-center bg-center">
@@ -36,7 +46,7 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
               Configuración de la partida
             </h2>
 
-            <ModeSelection />
+            <ModeSelection iniciarJuego={IniciarJuego} />
           </div>
         )}
       </div>

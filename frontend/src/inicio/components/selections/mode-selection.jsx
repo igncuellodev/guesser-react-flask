@@ -1,6 +1,6 @@
 import RadioInput from "../inputs/radio-inputs";
 
-export default function ModeSelection() {
+export default function ModeSelection({ iniciarJuego }) {
   return (
     <form action="">
       <fieldset className="border border-zinc-800 text-left p-8 rounded-2xl grid grid-cols-3 gap-4">
@@ -13,7 +13,9 @@ export default function ModeSelection() {
         <RadioInput mode="Películas" />
       </fieldset>
 
-      <button className="button-base-100">Comenzar partida</button>
+      <button className="button-base-100" onClick={(e) => iniciarJuego(e)}>
+        Comenzar partida
+      </button>
     </form>
   );
 }
