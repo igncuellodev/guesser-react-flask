@@ -15,7 +15,7 @@ salas = {}
 
 @app.get("/")
 def inicio():
-    return "Puedes hacer un post a /api/salas"
+    return "La API se encuentra en /api/salas"
 
 @app.post("/api/salas")
 def sala():
@@ -31,11 +31,6 @@ def sala():
 
     salas[sala["codigo"]] = sala
 
-    imprimir_salas = salas.values()
-
-    for sala in imprimir_salas:
-        print(sala)
-
 
     return sala
 
@@ -46,7 +41,6 @@ def agregar_jugador(codigo):
             data_unirse = request.get_json()
             nombre = data_unirse["nombre"]
             salas[codigo.lower().strip()]["jugadores"].append({"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0})
-            print(salas)
             return salas[codigo.lower().strip()], 200
 
     if codigo.lower() not in salas:
@@ -66,7 +60,6 @@ def traer_jugadores(codigo):
 
 @app.patch("/api/salas/<codigo>")
 def CambiarEstado(codigo):
-    print(codigo)
     salas[codigo.lower().strip()]["estado"] = "Jugando"
     return salas[codigo.lower().strip()]
 
