@@ -1,0 +1,51 @@
+[
+  {
+    "nombre": "Scoobert",
+    "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSurogNfMLtfPz4jIUkhOd44UEcaaT51HBULZuUB3so2K0Uowz8Y3Wz5JCX&s=10"
+  },
+
+  {
+    "nombre": "Marcus the worm",
+    "imagen_url": "https://static.wikia.nocookie.net/vrchat-legends/images/f/fb/Marcus_VRChat_portrayed_by_Jouffa.jpg/revision/latest/thumbnail/width/360/height/450?cb=20250414161015"
+  },
+
+  {
+    "nombre": "Kobe Bryant",
+    "imagen_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Kobe_Bryant_Dec_2014.jpg/1280px-Kobe_Bryant_Dec_2014.jpg"
+  },
+
+  {
+    "nombre": "Michael Jordan",
+    "imagen_url": "https://legacymedia.sportsplatform.io/image/upload/x_0,y_130,w_1800,h_1200,c_crop/v1708197167/m10fagwsxkdsuxt1z9hu.jpg?w=2560"
+  },
+
+  {
+    "nombre": "Homero Simpson",
+    "imagen_url": "https://hips.hearstapps.com/hmg-prod/images/simpsonshomerarbusto-66b9fb43a9425.jpg?crop=0.697xw:0.753xh;0.218xw,0.109xh&resize=1200:*"
+  },
+
+  {
+    "nombre": "John Wick",
+    "imagen_url": "https://sm.ign.com/ign_es/cover/j/john-wick-/john-wick-anime-series_8k3x.jpg"
+  },
+
+  {
+    "nombre": "Jigsaw",
+    "imagen_url": "https://www.latercera.com/resizer/v2/ADUY5JQ4TJDSZMQH62XA7OW6W4.jpg?auth=114e677a5cf8456963cb447c138d25171e3c5b6b44668b1a2e13e7d089668ab4&height=1800&width=1800&smart=true"
+  },
+
+  {
+    "nombre": "Tom Araya",
+    "imagen_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/14-06-08_RiP_Slayer_Tom_Araya_1.JPG/250px-14-06-08_RiP_Slayer_Tom_Araya_1.JPG"
+  },
+
+  {
+    "nombre": "Cristiano Ronaldo",
+    "imagen_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg"
+  },
+
+  {
+    "nombre": "Messi",
+    "imagen_url": "https://media.elcomercio.com/wp-content/uploads/2025/11/LIONEL-MESSI-BARCELONA.jpg"
+  }
+]

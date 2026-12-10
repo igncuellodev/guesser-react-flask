@@ -41,7 +41,7 @@ export default function SalaDeJuego({
             <CardJugador
               key={jugador.id}
               nombre={jugador.nombre}
-              imagen={placeholder}
+              identidadJugador={jugador.identidad}
             />
           ))}
         </div>

@@ -1,6 +1,8 @@
 from flask import Flask, request
 from flask_cors import CORS
 import secrets
+import json
+import random
 
 app = Flask(__name__)
 
@@ -70,9 +72,18 @@ def CambiarEstado(codigo):
 
 @app.patch("/api/salas/<codigo>/ronda")
 def AvanzarRonda(codigo):
+
+     with open("identidades.json", "r", encoding="utf-8") as archivo_identidades:
+          identidades = json.load(archivo_identidades)
+          for jugador in salas[codigo.lower().strip()]["jugadores"]:
+               identidad_random = random.choice(identidades)
+
+               jugador["identidad"] = identidad_random
+               
      salas[codigo.lower().strip()]["ronda"] += 1
 
      return salas[codigo.lower().strip()]
+
 
 
     
