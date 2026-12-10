@@ -77,7 +77,7 @@ def AvanzarRonda(codigo):
           identidades = json.load(archivo_identidades)
           for jugador in salas[codigo.lower().strip()]["jugadores"]:
                identidad_random = random.choice(identidades)
-
+               identidades.remove(identidad_random)
                jugador["identidad"] = identidad_random
                
      salas[codigo.lower().strip()]["ronda"] += 1
