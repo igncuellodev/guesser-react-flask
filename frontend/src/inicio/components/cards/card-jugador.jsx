@@ -7,7 +7,12 @@ export default function CardJugador({ nombre, identidadJugador }) {
           alt=""
           className="h-80 w-full object-cover rounded-xl"
         />
-        <h3 className="w-full flex text-zinc-300">{identidadJugador.nombre}</h3>
+        <div className="flex flex-col gap-1 mt-2">
+          <span className="w-full flex text-zinc-600">{nombre}</span>
+          <h3 className="w-full flex text-zinc-100 text-xl font-bold">
+            {identidadJugador.nombre}
+          </h3>
+        </div>
       </div>
     </div>
   );
