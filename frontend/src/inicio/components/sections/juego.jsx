@@ -1,6 +1,6 @@
 import LobbyNavbar from "../navigations/lobby-nav";
-import placeholder from "../../../assets/placeholder.png";
 import CardJugador from "../cards/card-jugador";
+import { useEffect } from "react";
 
 export default function SalaDeJuego({
   sala,
@@ -16,6 +16,7 @@ export default function SalaDeJuego({
       .then((response) => response.json())
       .then((data) => console.log(data));
   }
+
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">

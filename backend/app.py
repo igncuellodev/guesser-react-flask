@@ -78,6 +78,18 @@ def AvanzarRonda(codigo):
      return salas[codigo.lower().strip()]
 
 
+@app.delete("/api/salas/<codigo>/<id>")
+def Eliminar_jugador(codigo, id):
+    lista_jugadores = salas[codigo]["jugadores"]
+
+    for jugador in lista_jugadores:
+
+        if jugador["id"] == id: 
+            lista_jugadores.remove(jugador)
+
+    return salas[codigo.lower().strip()]
+    
+     
 
     
 

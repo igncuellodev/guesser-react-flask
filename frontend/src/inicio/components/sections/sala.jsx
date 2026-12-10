@@ -15,7 +15,7 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
       );
       const responseBody = await response.json();
       setSala(responseBody);
-    }, 2000);
+    }, 5000);
     return () => clearTimeout(timer);
   }, [sala]);
 
