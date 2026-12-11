@@ -1,4 +1,13 @@
 export default function ListaJugadores({ sala, jugadores, anfitrion }) {
+  async function quitarJugador(e, id) {
+    e.preventDefault();
+    fetch(`http://127.0.0.1:5000/api/salas/${sala.codigo}/${id}`, {
+      method: "DELETE",
+    })
+      .then((response) => response.json())
+      .then((data) => console.log(data));
+  }
+
   return (
     <>
       <div className="flex items-center gap-4">
@@ -25,7 +34,11 @@ export default function ListaJugadores({ sala, jugadores, anfitrion }) {
                     <p className=" text-white font-bold text-lg">
                       {jugador.nombre}
                     </p>
-                    <button className="bg-red-500 px-4 rounded text-white">
+                    <button
+                      value={jugador.id}
+                      className="bg-red-500 px-4 rounded text-white"
+                      onClick={(e) => quitarJugador(e, jugador.id)}
+                    >
                       Sacar
                     </button>
                   </div>
