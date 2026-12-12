@@ -1,6 +1,6 @@
 import LobbyNavbar from "../navigations/lobby-nav";
 import CardJugador from "../cards/card-jugador";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function SalaDeJuego({
   sala,
@@ -8,6 +8,7 @@ export default function SalaDeJuego({
   jugadores,
   nombreAnfitrion,
 }) {
+  const [cargando, setCargando] = useState(true);
   async function SiguienteRonda(e) {
     e.preventDefault();
     fetch(`http://127.0.0.1:5000/api/salas/${sala.codigo}/ronda`, {
@@ -16,6 +17,22 @@ export default function SalaDeJuego({
       .then((response) => response.json())
       .then((data) => console.log(data));
   }
+  useEffect(() => {
+    if (sala.ronda === 1) {
+      async function asignarIdentidades() {
+        fetch(
+          `http://127.0.0.1:5000/api/salas/${sala.codigo}/asignar-identidades`,
+          {
+            method: "PATCH",
+          },
+        )
+          .then((response) => response.json())
+          .then(() => setTimeout(() => setCargando(false), 3000));
+      }
+
+      asignarIdentidades();
+    }
+  }, []);
 
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">
@@ -43,6 +60,7 @@ export default function SalaDeJuego({
               key={jugador.id}
               nombre={jugador.nombre}
               identidadJugador={jugador.identidad}
+              cargadeidentidades={cargando}
             />
           ))}
         </div>

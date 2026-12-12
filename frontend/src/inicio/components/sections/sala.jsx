@@ -15,7 +15,7 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
       );
       const responseBody = await response.json();
       setSala(responseBody);
-    }, 5000);
+    }, 3000);
     return () => clearTimeout(timer);
   }, [sala]);
 
@@ -29,10 +29,6 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
       />
     );
 
-  async function quitarJugador(e) {
-    id.preventDefault();
-  }
-
   return (
     <section className="w-full min-h-screen flex flex-col items-center bg-center">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
@@ -42,7 +38,6 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
             sala={sala}
             jugadores={jugadores}
             anfitrion={nombreAnfitrion}
-            removerjugador={quitarJugador}
           />
         </div>
 

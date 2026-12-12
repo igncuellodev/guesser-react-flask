@@ -11,6 +11,17 @@ CORS(app)
 
 salas = {}
 
+def Identidadesjugadores(codigo):
+        with open("identidades.json", "r", encoding="utf-8") as archivo_identidades:
+                    identidades = json.load(archivo_identidades)
+                    for jugador in salas[codigo.lower().strip()]["jugadores"]:
+                         identidad_random = random.choice(identidades)
+                         identidades.remove(identidad_random)
+                         jugador["identidad"] = identidad_random
+            
+        return salas[codigo.lower().strip()]
+     
+
 
 
 @app.get("/")
@@ -65,17 +76,17 @@ def CambiarEstado(codigo):
 
 @app.patch("/api/salas/<codigo>/ronda")
 def AvanzarRonda(codigo):
+    salas[codigo.lower().strip()]["ronda"] += 1
+    return Identidadesjugadores(codigo)
 
-     with open("identidades.json", "r", encoding="utf-8") as archivo_identidades:
-          identidades = json.load(archivo_identidades)
-          for jugador in salas[codigo.lower().strip()]["jugadores"]:
-               identidad_random = random.choice(identidades)
-               identidades.remove(identidad_random)
-               jugador["identidad"] = identidad_random
-               
-     salas[codigo.lower().strip()]["ronda"] += 1
 
-     return salas[codigo.lower().strip()]
+            
+
+
+@app.patch("/api/salas/<codigo>/asignar-identidades")
+def AsignarIdentidades(codigo):
+     return Identidadesjugadores(codigo)
+
 
 
 @app.delete("/api/salas/<codigo>/<id>")
