@@ -7,10 +7,12 @@ export default function SalaDeJuego({
   setSala,
   jugadores,
   nombreAnfitrion,
+  idJugador,
 }) {
   const [cargando, setCargando] = useState(true);
   async function SiguienteRonda(e) {
     e.preventDefault();
+
     fetch(`http://127.0.0.1:5000/api/salas/${sala.codigo}/ronda`, {
       method: "PATCH",
     })
@@ -62,6 +64,8 @@ export default function SalaDeJuego({
               identidadJugador={jugador.identidad}
               cargadeidentidades={cargando}
               puntajeJugador={jugador.puntos}
+              pantalladeljugador={idJugador}
+              idJugador={jugador.id}
             />
           ))}
         </div>

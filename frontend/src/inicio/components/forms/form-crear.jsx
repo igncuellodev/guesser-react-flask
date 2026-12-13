@@ -1,6 +1,12 @@
 import ModeSelection2 from "../selections/mode-selection2";
 
-export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
+export default function FormCrear({
+  sala,
+  nombreCrear,
+  nombre,
+  setearError,
+  guardarIdJugador,
+}) {
   async function crearSala(e) {
     e.preventDefault();
     const respuesta = await fetch("http://127.0.0.1:5000/api/salas", {
@@ -9,8 +15,13 @@ export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
       body: JSON.stringify({ nombre }),
     });
     const datos = await respuesta.json();
-    if (respuesta.ok) sala(datos);
-    else setearError(datos.error);
+    if (respuesta.ok) {
+      sala(datos);
+      const idJugador = datos.jugadores.find(
+        (jugador) => jugador.nombre === nombre,
+      ).id;
+      guardarIdJugador(idJugador);
+    } else setearError(datos.error);
   }
   return (
     <div className="w-full">

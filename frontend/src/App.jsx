@@ -9,6 +9,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [nombreAnfitrion, setNombreAnfitrion] = useState("");
   const [nombreJugador, setNombreJugador] = useState("");
+  const [idJugador, setIdJugador] = useState("");
   const [creaPartida, setCrearPartida] = useState(true);
 
   return (
@@ -23,6 +24,7 @@ export default function App() {
             sala={sala}
             setSala={setSala}
             nombreAnfitrion={nombreAnfitrion}
+            idJugador={idJugador}
           />
         ) : (
           <div className="mt-10 min-h-fit w-full max-w-120 bg-zinc-900 p-10 rounded-3xl border border-zinc-800">
@@ -36,12 +38,14 @@ export default function App() {
                 nombreCrear={setNombreAnfitrion}
                 nombre={nombreAnfitrion}
                 error={setError}
+                guardarIdJugador={setIdJugador}
               />
             ) : (
               <FormUnirse
                 sala={setSala}
                 nombre={nombreJugador}
                 setearNombreJugador={setNombreJugador}
+                guardarIdJugador={setIdJugador}
               />
             )}
           </div>

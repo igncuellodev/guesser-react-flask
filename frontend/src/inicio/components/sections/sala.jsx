@@ -4,7 +4,12 @@ import LobbyNavbar from "../navigations/lobby-nav";
 import ModeSelection from "../selections/mode-selection";
 import SalaDeJuego from "./juego";
 
-export default function SalaView({ sala, setSala, nombreAnfitrion }) {
+export default function SalaView({
+  sala,
+  setSala,
+  nombreAnfitrion,
+  idJugador,
+}) {
   const jugadores = sala.jugadores;
 
   useEffect(() => {
@@ -19,6 +24,8 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
     return () => clearTimeout(timer);
   }, [sala]);
 
+  console.log(idJugador);
+
   if (sala.estado === "Jugando")
     return (
       <SalaDeJuego
@@ -26,6 +33,7 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
         setSala={setSala}
         jugadores={jugadores}
         nombreAnfitrion={nombreAnfitrion}
+        idJugador={idJugador}
       />
     );
 

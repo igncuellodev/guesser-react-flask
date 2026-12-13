@@ -1,6 +1,11 @@
 import { useState } from "react";
 import ModeSelection from "../selections/mode-selection2";
-export default function FormUnirse({ sala, nombre, setearNombreJugador }) {
+export default function FormUnirse({
+  sala,
+  nombre,
+  setearNombreJugador,
+  guardarIdJugador,
+}) {
   const [codigo, setCodigo] = useState();
   const [error, setError] = useState();
 
@@ -15,8 +20,13 @@ export default function FormUnirse({ sala, nombre, setearNombreJugador }) {
       },
     );
     const datos = await respuesta.json();
-    if (respuesta.ok) sala(datos);
-    else {
+    if (respuesta.ok) {
+      sala(datos);
+      const idJugador = datos.jugadores.find(
+        (jugador) => jugador.nombre === nombre,
+      ).id;
+      guardarIdJugador(idJugador);
+    } else {
       setError(datos.error);
       return alert("No existe la sala con el código que introdujiste");
     }
