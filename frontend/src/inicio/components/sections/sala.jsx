@@ -41,7 +41,7 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
           />
         </div>
 
-        {nombreAnfitrion === sala.anfitrion && (
+        {nombreAnfitrion === sala.anfitrion ? (
           <div className="w-full flex flex-col border border-zinc-800 bg-zinc-900 p-10 rounded-2xl">
             <h2 className="w-full flex mb-10 text-zinc-300 text-2xl">
               Configuración de la partida
@@ -49,6 +49,10 @@ export default function SalaView({ sala, setSala, nombreAnfitrion }) {
 
             <ModeSelection sala={sala} />
           </div>
+        ) : (
+          <h3 className="text-zinc-500 mt-10">
+            Esperando a que el anfitrion comience la partida...
+          </h3>
         )}
       </div>
     </section>

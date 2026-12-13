@@ -1,11 +1,16 @@
 export default function ListaJugadores({ sala, jugadores, anfitrion }) {
-  async function quitarJugador(e, id) {
+  async function quitarJugador(e, id, jugador) {
     e.preventDefault();
-    fetch(`http://127.0.0.1:5000/api/salas/${sala.codigo}/${id}`, {
-      method: "DELETE",
-    })
-      .then((response) => response.json())
-      .then((data) => console.log(data));
+
+    const eliminar = confirm(`¿Seguro que quieres eliminar a ${jugador}?`);
+
+    if (eliminar) {
+      fetch(`http://127.0.0.1:5000/api/salas/${sala.codigo}/${id}`, {
+        method: "DELETE",
+      })
+        .then((response) => response.json())
+        .then((data) => console.log(data));
+    }
   }
 
   return (
@@ -36,8 +41,10 @@ export default function ListaJugadores({ sala, jugadores, anfitrion }) {
                     </p>
                     <button
                       value={jugador.id}
-                      className="bg-red-500 px-4 rounded text-white"
-                      onClick={(e) => quitarJugador(e, jugador.id)}
+                      className="bg-red-500 px-4 rounded text-white hover:bg-red-800 transition-all duration-300 cursor-pointer"
+                      onClick={(e) =>
+                        quitarJugador(e, jugador.id, jugador.nombre)
+                      }
                     >
                       Sacar
                     </button>

@@ -1,4 +1,4 @@
-import ModeSelection from "../selections/mode-selection";
+import ModeSelection2 from "../selections/mode-selection2";
 
 export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
   async function crearSala(e) {
@@ -13,12 +13,12 @@ export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
     else setearError(datos.error);
   }
   return (
-    <div>
+    <div className="w-full">
       <form
-        className="flex flex-col mt-12 items-center justify-center"
+        className="flex flex-col mt-12 items-center justify-center w-full"
         onSubmit={(e) => crearSala(e)}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 w-full mb-8">
           <label htmlFor="" className="w-full text-zinc-400">
             Nombre
           </label>
@@ -30,6 +30,7 @@ export default function FormCrear({ sala, nombreCrear, nombre, setearError }) {
             onChange={(e) => nombreCrear(e.target.value)}
           />
         </div>
+        <ModeSelection2 />
         <button className="button-base-100">Crear sala</button>
       </form>
     </div>

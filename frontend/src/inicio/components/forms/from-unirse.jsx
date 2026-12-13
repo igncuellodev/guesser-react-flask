@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ModeSelection from "../selections/mode-selection2";
 export default function FormUnirse({ sala, nombre, setearNombreJugador }) {
   const [codigo, setCodigo] = useState();
   const [error, setError] = useState();
@@ -22,12 +23,12 @@ export default function FormUnirse({ sala, nombre, setearNombreJugador }) {
   }
 
   return (
-    <div>
+    <div className="w-full">
       <form
-        className="flex flex-col mt-12 items-center justify-center gap-4"
+        className="flex flex-col mt-12 items-center justify-center gap- w-full4"
         onSubmit={(e) => unirseSala(e)}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 w-full">
           <label htmlFor="" className="w-full text-zinc-400">
             Nombre
           </label>
@@ -40,7 +41,7 @@ export default function FormUnirse({ sala, nombre, setearNombreJugador }) {
           />
         </div>
 
-        <div className="flex flex-col gap-2 mt-4">
+        <div className="flex flex-col gap-2 mt-4 w-full">
           <label htmlFor="" className="w-full text-zinc-400">
             Código
           </label>

@@ -6,7 +6,7 @@
 }
 
 @utility input-style {
-  @apply bg-zinc-800 border border-zinc-800 w-100 rounded-2xl placeholder:text-zinc-600 p-4 focus:outline-none focus:border-zinc-700 text-white;
+  @apply bg-zinc-800 border border-zinc-800  rounded-2xl placeholder:text-zinc-600 p-4 focus:outline-none focus:border-zinc-700 text-white transition-all ease-in;
 }
 
 @utility button-base-100 {

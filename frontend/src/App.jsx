@@ -25,7 +25,7 @@ export default function App() {
             nombreAnfitrion={nombreAnfitrion}
           />
         ) : (
-          <div className="mt-10 min-h-fit bg-zinc-900 p-10 rounded-3xl border border-zinc-800">
+          <div className="mt-10 min-h-fit w-full max-w-120 bg-zinc-900 p-10 rounded-3xl border border-zinc-800">
             <ActionSlection
               accion={creaPartida}
               activarAccion={setCrearPartida}
