@@ -61,10 +61,7 @@ export default function SalaDeJuego({
               nombre={jugador.nombre}
               identidadJugador={jugador.identidad}
               cargadeidentidades={cargando}
-<<<<<<< HEAD
-=======
-              puntajejugador={jugador.puntos}
->>>>>>> 6553071 (feat: change the component structure of cardjugador)
+              puntajeJugador={jugador.puntos}
             />
           ))}
         </div>
