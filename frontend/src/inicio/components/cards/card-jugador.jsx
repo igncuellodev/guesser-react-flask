@@ -9,8 +9,13 @@ export default function CardJugador({
   idJugador,
 }) {
   return (
-    <div className="bg-zinc-900 p-4 border border-zinc-800 rounded-2xl min-h-115">
-      <div className="flex flex-col gap-4">
+    <div className="bg-zinc-900 px-4 border border-zinc-800 rounded-2xl min-h-115">
+      <div className="flex flex-col gap-4 relative">
+        <div>
+          {pantalladeljugador === idJugador && (
+            <p className="ui-confirmation">Este eres tú</p>
+          )}
+        </div>
         <img
           src={
             pantalladeljugador === idJugador

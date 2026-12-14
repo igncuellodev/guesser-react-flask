@@ -24,8 +24,6 @@ export default function SalaView({
     return () => clearTimeout(timer);
   }, [sala]);
 
-  console.log(idJugador);
-
   if (sala.estado === "Jugando")
     return (
       <SalaDeJuego
@@ -36,7 +34,6 @@ export default function SalaView({
         idJugador={idJugador}
       />
     );
-
   return (
     <section className="w-full min-h-screen flex flex-col items-center bg-center">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
