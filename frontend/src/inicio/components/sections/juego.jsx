@@ -9,7 +9,10 @@ export default function SalaDeJuego({
   nombreAnfitrion,
   idJugador,
 }) {
-  const [cargando, setCargando] = useState(true);
+  const [cargando, setCargando] = useState(false);
+  const [largoAnterior, setLargoAnterior] = useState(jugadores.length);
+
+  const largoActual = jugadores.length;
   async function SiguienteRonda(e) {
     e.preventDefault();
 
@@ -20,21 +23,49 @@ export default function SalaDeJuego({
       .then((data) => console.log(data));
   }
   useEffect(() => {
-    if (sala.ronda === 1) {
-      async function asignarIdentidades() {
+    console.log("Sala de juego montada");
+
+    if (nombreAnfitrion === sala.anfitrion) {
+      if (sala.ronda === 1) {
+        console.log("sala de juego mobntada");
+        async function asignarIdentidades() {
+          fetch(
+            `http://127.0.0.1:5000/api/salas/${sala.codigo}/asignar-identidades`,
+            {
+              method: "PATCH",
+            },
+          )
+            .then((response) => response.json())
+            .then((data) => console.log(data));
+        }
+
+        asignarIdentidades();
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (largoActual > largoAnterior) {
+      const jugadorNuevo = jugadores.at(-1);
+
+      console.log(jugadorNuevo);
+      async function asignarIdentidadNuevojugador(idJugador) {
         fetch(
-          `http://127.0.0.1:5000/api/salas/${sala.codigo}/asignar-identidades`,
+          `http://127.0.0.1:5000/api/salas/${sala.codigo}/${idJugador}/asignar-identidad`,
           {
             method: "PATCH",
           },
         )
           .then((response) => response.json())
-          .then(() => setTimeout(() => setCargando(false), 3000));
+          .then((data) => {
+            setLargoAnterior(largoActual);
+            console.log(data);
+          });
       }
 
-      asignarIdentidades();
+      asignarIdentidadNuevojugador(jugadorNuevo.id);
     }
-  }, []);
+  }, [jugadores.length]);
 
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">

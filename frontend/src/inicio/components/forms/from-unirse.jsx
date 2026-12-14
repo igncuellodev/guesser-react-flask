@@ -1,5 +1,4 @@
 import { useState } from "react";
-import ModeSelection from "../selections/mode-selection2";
 export default function FormUnirse({
   sala,
   nombre,

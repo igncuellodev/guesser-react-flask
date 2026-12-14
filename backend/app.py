@@ -88,6 +88,35 @@ def AsignarIdentidades(codigo):
      return Identidadesjugadores(codigo)
 
 
+@app.patch("/api/salas/<codigo>/<id>/asignar-identidad")
+def AsignarIdentidadNuevoJugador(codigo, id):
+     print("Asignando identidad al jugador:", id)
+     with open("identidades.json", "r", encoding="utf-8") as archivo_identidades:
+          identidades = json.load(archivo_identidades)
+          sala_jugador = salas[codigo.lower().strip()]["jugadores"]
+
+          for jugador in sala_jugador:
+                if jugador["identidad"] in identidades:
+                   identidades.remove(jugador["identidad"])
+
+          identidad_random = random.choice(identidades)
+
+          print("Identidad asignada:", identidad_random)
+
+    
+                    
+
+          for jugador in sala_jugador:
+               if jugador["id"] == id:
+                    jugador["identidad"] = identidad_random
+
+
+
+                    
+
+     return salas[codigo.lower().strip()]
+
+
 
 @app.delete("/api/salas/<codigo>/<id>")
 def Eliminar_jugador(codigo, id):
