@@ -1,12 +1,12 @@
 [
   {
-    "nombre": "Scoobert",
-    "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSurogNfMLtfPz4jIUkhOd44UEcaaT51HBULZuUB3so2K0Uowz8Y3Wz5JCX&s=10"
+    "nombre": "Brad Pitt",
+    "imagen_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Brad_Pitt-69858.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
   },
 
   {
-    "nombre": "Marcus the worm",
-    "imagen_url": "https://static.wikia.nocookie.net/vrchat-legends/images/f/fb/Marcus_VRChat_portrayed_by_Jouffa.jpg/revision/latest/thumbnail/width/360/height/450?cb=20250414161015"
+    "nombre": "T-800",
+    "imagen_url": "https://media.revistagq.com/photos/5d7a37d6a9e5a6000850c0ec/1:1/w_1581,h_1581,c_limit/terminator.jpg"
   },
 
   {
@@ -47,5 +47,50 @@
   {
     "nombre": "Messi",
     "imagen_url": "https://media.elcomercio.com/wp-content/uploads/2025/11/LIONEL-MESSI-BARCELONA.jpg"
+  },
+
+  {
+    "nombre": "Kevin Garnett",
+    "imagen_url": "https://static01.nyt.com/images/2013/01/24/sports/GARNETT-1/GARNETT-1-articleLarge-v2.jpg?quality=75&auto=avif&disable=upscale"
+  },
+
+  {
+    "nombre": "Chris Cornell",
+    "imagen_url": "https://www.rockaxis.com/img/newsList/5004859.jpg"
+  },
+
+  {
+    "nombre": "Chester Bennington",
+    "imagen_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Linkin_Park-Rock_im_Park_2014-_by_2eight_3SC0327.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+
+  {
+    "nombre": "Arnold Schwarzenegger",
+    "imagen_url": "https://hips.hearstapps.com/hmg-prod/images/arnold-schwarzenegger-actor-671b9b105a780.jpg?resize=980:*"
+  },
+
+  {
+    "nombre": "Dwayne “The Rock” Johnson",
+    "imagen_url": "https://m.media-amazon.com/images/M/MV5BOWUzNzIzMzQtNzMxYi00OWRiLTlhZjEtZTRjYWVkYzI4ZjMwXkEyXkFqcGc@._V1_.jpg"
+  },
+
+  {
+    "nombre": "Snoop Dog",
+    "imagen_url": "https://m.media-amazon.com/images/M/MV5BMjE2OTUwNTk4NF5BMl5BanBnXkFtZTcwMjMwOTk0NA@@._V1_.jpg"
+  },
+
+  {
+    "nombre": "Eminem",
+    "imagen_url": "https://ntvb.tmsimg.com/assets/assets/182420_v9_bc.jpg"
+  },
+
+  {
+    "nombre": "Ozzy Osbourne",
+    "imagen_url": "https://static.wikia.nocookie.net/disney/images/e/eb/Ozzy_Osbourne.jpg/revision/latest?cb=20250724180444"
+  },
+
+  {
+    "nombre": "Bruce Dickinson",
+    "imagen_url": "https://rockandblog.net/wp-content/uploads/2025/07/01_bruce-dickinson.jpg"
   }
 ]
