@@ -9,20 +9,16 @@ export default function SalaView({
   setSala,
   nombreAnfitrion,
   idJugador,
+  socket,
 }) {
   const jugadores = sala.jugadores;
 
   useEffect(() => {
-    if (!sala) return;
-    const timer = setTimeout(async () => {
-      const response = await fetch(
-        `http://127.0.0.1:5000/api/salas/${sala.codigo}/jugadores`,
-      );
-      const responseBody = await response.json();
-      setSala(responseBody);
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, [sala]);
+    socket.on("sala:estado", (estado) => {
+      setSala(estado);
+    });
+    return () => socket.off("sala:estado");
+  }, []);
 
   if (sala.estado === "Jugando")
     return (

@@ -3,13 +3,23 @@ from flask_cors import CORS
 import secrets
 import json
 import random
+from flask_socketio import (SocketIO, join_room)
 
 app = Flask(__name__)
+
+
+socketio = SocketIO(
+ app, cors_allowed_origins="*",
+ async_mode="threading"
+)
+
 
 CORS(app)
 
 
 salas = {}
+
+conexiones = {}
 
 def Identidadesjugadores(codigo):
         with open("identidades.json", "r", encoding="utf-8") as archivo_identidades:
@@ -63,7 +73,7 @@ def agregar_jugador(codigo):
 def traer_jugadores(codigo):
      sala = salas.get(codigo.strip().lower())
 
-     if sala == "":
+     if sala == None:
           return{
                "error": "esa sala no existe"
           }
@@ -72,11 +82,13 @@ def traer_jugadores(codigo):
 @app.patch("/api/salas/<codigo>")
 def CambiarEstado(codigo):
     salas[codigo.lower().strip()]["estado"] = "Jugando"
+    publicar_sala(codigo)
     return salas[codigo.lower().strip()]
 
 @app.patch("/api/salas/<codigo>/ronda")
 def AvanzarRonda(codigo):
     salas[codigo.lower().strip()]["ronda"] += 1
+    publicar_sala(codigo)
     return Identidadesjugadores(codigo)
 
 
@@ -85,7 +97,8 @@ def AvanzarRonda(codigo):
 
 @app.patch("/api/salas/<codigo>/asignar-identidades")
 def AsignarIdentidades(codigo):
-     return Identidadesjugadores(codigo)
+     Identidadesjugadores(codigo)
+     publicar_sala(codigo)
 
 
 @app.patch("/api/salas/<codigo>/<id>/asignar-identidad")
@@ -110,10 +123,7 @@ def AsignarIdentidadNuevoJugador(codigo, id):
                if jugador["id"] == id:
                     jugador["identidad"] = identidad_random
 
-
-
-                    
-
+     publicar_sala(codigo)
      return salas[codigo.lower().strip()]
 
 
@@ -126,15 +136,37 @@ def Eliminar_jugador(codigo, id):
 
         if jugador["id"] == id: 
             lista_jugadores.remove(jugador)
-
+            publicar_sala(codigo)
     return salas[codigo.lower().strip()]
+
+
+@socketio.on("sala:entrar")
+def entrar_sala(data):
+    
+    codigo, nombre = data.get("codigo"), data.get("nombre")
+    sala = salas.get(codigo)
+    if not sala or not any(j["nombre"] == nombre for j in sala["jugadores"]):
+     return {"ok": False, "message": "Jugador no encontrado"}
+    conexiones[request.sid] = {"codigo": codigo, "nombre": nombre}
+    join_room(codigo)
+    publicar_sala(codigo)
+    print("Socket funcionando")
+    return {"ok": True}
+
+
+def publicar_sala(codigo):
+    sala = salas.get(codigo)
+    estado = {
+        **sala
+    }
+    socketio.emit("sala:estado", estado, to=codigo)
     
      
 
     
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    socketio.run(app, debug=True)
 
 
 

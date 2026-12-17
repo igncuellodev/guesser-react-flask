@@ -3,13 +3,12 @@ import desconocido from "../../../assets/desconocido.svg";
 export default function CardJugador({
   nombre,
   identidadJugador,
-  cargadeidentidades,
   puntajeJugador,
   pantalladeljugador,
   idJugador,
 }) {
   return (
-    <div className="bg-zinc-900 px-4 border border-zinc-800 rounded-2xl min-h-115">
+    <div className="bg-zinc-900 px-4 pb-4 border border-zinc-800 rounded-2xl min-h-115">
       <div className="flex flex-col gap-4 relative">
         <div>
           {pantalladeljugador === idJugador && (
@@ -20,9 +19,7 @@ export default function CardJugador({
           src={
             pantalladeljugador === idJugador
               ? desconocido
-              : cargadeidentidades
-                ? placeholder
-                : identidadJugador.imagen_url
+              : identidadJugador.imagen_url
           }
           alt=""
           className="h-80 w-full object-cover rounded-xl"
@@ -35,11 +32,13 @@ export default function CardJugador({
           <h3 className="w-full flex text-zinc-100 text-xl font-bold">
             {pantalladeljugador === idJugador
               ? "Identidad desconocida"
-              : cargadeidentidades
-                ? "Asignando identidad..."
-                : identidadJugador.nombre}
+              : identidadJugador.nombre}
           </h3>
         </div>
+
+        {pantalladeljugador === idJugador && (
+          <button className="button-base-green mt-4">Le achunté</button>
+        )}
       </div>
     </div>
   );

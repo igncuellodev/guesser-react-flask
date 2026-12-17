@@ -4,6 +4,7 @@ export default function FormUnirse({
   nombre,
   setearNombreJugador,
   guardarIdJugador,
+  socket,
 }) {
   const [codigo, setCodigo] = useState();
   const [error, setError] = useState();
@@ -25,6 +26,7 @@ export default function FormUnirse({
         (jugador) => jugador.nombre === nombre,
       ).id;
       guardarIdJugador(idJugador);
+      socket.emit("sala:entrar", { codigo: codigo, nombre });
     } else {
       setError(datos.error);
       return alert("No existe la sala con el código que introdujiste");

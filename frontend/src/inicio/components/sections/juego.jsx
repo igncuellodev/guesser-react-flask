@@ -93,7 +93,6 @@ export default function SalaDeJuego({
               key={jugador.id}
               nombre={jugador.nombre}
               identidadJugador={jugador.identidad}
-              cargadeidentidades={cargando}
               puntajeJugador={jugador.puntos}
               pantalladeljugador={idJugador}
               idJugador={jugador.id}

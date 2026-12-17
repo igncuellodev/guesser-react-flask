@@ -6,6 +6,7 @@ export default function FormCrear({
   nombre,
   setearError,
   guardarIdJugador,
+  socket,
 }) {
   async function crearSala(e) {
     e.preventDefault();
@@ -21,6 +22,7 @@ export default function FormCrear({
         (jugador) => jugador.nombre === nombre,
       ).id;
       guardarIdJugador(idJugador);
+      socket.emit("sala:entrar", { codigo: datos.codigo, nombre });
     } else setearError(datos.error);
   }
   return (
