@@ -47,7 +47,7 @@ def sala():
         "estado": "Espera",
         "anfitrion": nombre,
         "ronda": 1,
-        "jugadores": [{"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0, "votacion_activa": False, "ya_pidio": False, "votos": []}]
+        "jugadores": [{"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0, "votacion_activa": False, "ya_pidio": False, "ya_voto": False, "votos": []}]
     }
 
     salas[sala["codigo"]] = sala
@@ -61,7 +61,7 @@ def agregar_jugador(codigo):
     if codigo.lower().strip() in salas:
             data_unirse = request.get_json()
             nombre = data_unirse["nombre"]
-            salas[codigo.lower().strip()]["jugadores"].append({"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0, "votacion_activa": False, "ya_pidio": False, "votos": []})
+            salas[codigo.lower().strip()]["jugadores"].append({"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0, "votacion_activa": False, "ya_pidio": False,"ya_voto": False, "votos": []})
             return salas[codigo.lower().strip()], 200
 
     if codigo.lower() not in salas:
@@ -89,6 +89,13 @@ def CambiarEstado(codigo):
 def AvanzarRonda(codigo):
     salas[codigo.lower().strip()]["ronda"] += 1
     Identidadesjugadores(codigo)
+
+    for jugador in salas[codigo.lower().strip()]["jugadores"]:
+      jugador["votacion_activa"] = False
+      jugador["ya_pidio"] = False
+      jugador["ya_voto"] = False
+      jugador["votos"] = []
+    
     publicar_sala(codigo)
 
     return salas[codigo.lower().strip()]
@@ -186,8 +193,22 @@ def aprobando():
                print("Esta funcionando el voto")
                if len(jugador["votos"]) >= (len(sala["jugadores"]) // 2 ):
                     jugador["puntos"] += 1
-                    jugador["votacion_activa"] = False
-               AvanzarRonda(conexion["codigo"])
+                    AvanzarRonda(conexion["codigo"])
+                    
+               publicar_sala(conexion["codigo"])
+
+
+
+@socketio.on("sala:cancelar")
+def cancelar():
+     conexion = conexiones[request.sid]
+     sala = salas[conexion["codigo"]]
+     for jugador in sala["jugadores"]:
+          if jugador["votacion_activa"] == True:
+               jugador["votacion_activa"] = False
+               jugador["ya_pidio"] = False
+               jugador["votos"] = []
+
                publicar_sala(conexion["codigo"])
      
 

@@ -6,8 +6,10 @@ export default function FormUnirse({
   guardarIdJugador,
   socket,
 }) {
-  const [codigo, setCodigo] = useState();
-  const [error, setError] = useState();
+  const url = window.location;
+  const parametro1 = new URLSearchParams(url.search);
+
+  const [codigo, setCodigo] = useState(parametro1.get("sala"));
 
   async function unirseSala(e) {
     e.preventDefault();
@@ -59,6 +61,7 @@ export default function FormUnirse({
           <input
             id="codigo"
             type="text"
+            value={codigo ? codigo : ""}
             className="input-style"
             placeholder="Escribe el código de la sala"
             onChange={(e) => setCodigo(e.target.value)}

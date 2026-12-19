@@ -1,5 +1,6 @@
 import LobbyNavbar from "../navigations/lobby-nav";
 import CardJugador from "../cards/card-jugador";
+import EmojiPicker from "emoji-picker-react";
 import { useEffect, useState } from "react";
 
 export default function SalaDeJuego({
@@ -11,6 +12,7 @@ export default function SalaDeJuego({
   socket,
 }) {
   const [largoAnterior, setLargoAnterior] = useState(jugadores.length);
+  const [abrirEmojis, setAbrirEmojis] = useState(false);
 
   const largoActual = jugadores.length;
   async function SiguienteRonda(e) {
@@ -75,6 +77,10 @@ export default function SalaDeJuego({
     socket.emit("sala:aprobar");
   }
 
+  async function cancelarVoto() {
+    socket.emit("sala:cancelar");
+  }
+
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
@@ -109,9 +115,26 @@ export default function SalaDeJuego({
               votar={votar}
               votos={jugador.votos.length}
               jugadores={jugadores.length - 1}
+              yapidio={jugador.ya_pidio}
+              cancelarVotacion={cancelarVoto}
             />
           ))}
         </div>
+      </div>
+
+      <div className="border-fit h-fit flex flex-col justify-end items-end fixed bottom-0 right-0 p-10 gap-4">
+        {abrirEmojis && (
+          <div>
+            <EmojiPicker colorScheme="dark" />
+          </div>
+        )}
+
+        <button
+          className="button-base px-6"
+          onClick={() => setAbrirEmojis(!abrirEmojis)}
+        >
+          Pista con emojis
+        </button>
       </div>
     </section>
   );

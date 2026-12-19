@@ -1,6 +1,4 @@
-import placeholder from "../../../assets/placeholder.png";
 import desconocido from "../../../assets/desconocido.svg";
-import { useState } from "react";
 export default function CardJugador({
   nombre,
   identidadJugador,
@@ -12,8 +10,9 @@ export default function CardJugador({
   votar,
   votos,
   jugadores,
+  yapidio,
+  cancelarVotacion,
 }) {
-  const [voto, setVoto] = useState(false);
   return (
     <div className="bg-zinc-900 px-4 pb-4 border border-zinc-800 rounded-2xl min-h-115">
       <div className="flex flex-col gap-4 relative">
@@ -43,12 +42,11 @@ export default function CardJugador({
           </h3>
         </div>
 
-        {pantalladeljugador === idJugador && !voto && (
+        {pantalladeljugador === idJugador && !yapidio && (
           <button
             className="button-base-green mt-4"
             onClick={() => {
               votacion();
-              setVoto(true);
             }}
           >
             Le achunté
@@ -66,14 +64,22 @@ export default function CardJugador({
           </button>
         )}
 
-        {voto && (
-          <div className="w-full flex gap-4 justify-between items-center">
-            <p className="w-fit text-zinc-700">
-              {votos} / {jugadores}
-            </p>
-            <span className=" bg-[#121212] w-[82%] p-2 border border-zinc-800 text-zinc-700 rounded-xl">
-              Esperando votos...
-            </span>
+        {yapidio && pantalladeljugador === idJugador && (
+          <div className="w-full flex flex-col gap-4 justify-between items-center">
+            <div className="flex w-full justify-between items-center">
+              <p className="w-fit text-zinc-700">
+                {votos} / {jugadores}
+              </p>
+              <span className=" bg-[#121212] w-[82%] p-2 border border-zinc-800 text-zinc-700 rounded-xl">
+                Esperando votos...
+              </span>
+            </div>
+            <button
+              className="button-base-red w-full"
+              onClick={() => cancelarVotacion()}
+            >
+              Cancelar votación
+            </button>
           </div>
         )}
       </div>
