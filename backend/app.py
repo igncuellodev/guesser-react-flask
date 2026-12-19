@@ -47,6 +47,7 @@ def sala():
         "estado": "Espera",
         "anfitrion": nombre,
         "ronda": 1,
+        "emojis": [],
         "jugadores": [{"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0, "votacion_activa": False, "ya_pidio": False, "ya_voto": False, "votos": []}]
     }
 
@@ -210,6 +211,17 @@ def cancelar():
                jugador["votos"] = []
 
                publicar_sala(conexion["codigo"])
+
+
+@socketio.on("sala:emoji")
+def enviar_emojis(emoji):
+     conexion = conexiones[request.sid]
+     sala = salas[conexion["codigo"]]
+
+     sala["emojis"].append(emoji)
+     publicar_sala(conexion["codigo"])
+
+     print(sala)
      
 
 

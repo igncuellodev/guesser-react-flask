@@ -122,18 +122,23 @@ export default function SalaDeJuego({
         </div>
       </div>
 
-      <div className="border-fit h-fit flex flex-col justify-end items-end fixed bottom-0 right-0 p-10 gap-4">
+      <div className=" h-fit flex flex-col justify-end items-end fixed bottom-0 right-0 p-10 gap-4">
         {abrirEmojis && (
           <div>
-            <EmojiPicker colorScheme="dark" />
+            <EmojiPicker
+              colorScheme="dark"
+              onEmojiClick={(emojiData) =>
+                socket.emit("sala:emoji", emojiData.emoji)
+              }
+            />
           </div>
         )}
 
         <button
-          className="button-base px-6"
+          className="bg-zinc-800 border border-zinc-700 px-6 py-2 rounded-full text-zinc-300"
           onClick={() => setAbrirEmojis(!abrirEmojis)}
         >
-          Pista con emojis
+          Pista con emojis 😀
         </button>
       </div>
     </section>
