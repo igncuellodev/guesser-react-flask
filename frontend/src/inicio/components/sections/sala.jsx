@@ -29,6 +29,7 @@ export default function SalaView({
         nombreAnfitrion={nombreAnfitrion}
         idJugador={idJugador}
         socket={socket}
+        listaEmojis={sala.emojis}
       />
     );
   return (

@@ -90,6 +90,7 @@ def CambiarEstado(codigo):
 def AvanzarRonda(codigo):
     salas[codigo.lower().strip()]["ronda"] += 1
     Identidadesjugadores(codigo)
+    salas[codigo.lower().strip()]["emojis"] = []
 
     for jugador in salas[codigo.lower().strip()]["jugadores"]:
       jugador["votacion_activa"] = False

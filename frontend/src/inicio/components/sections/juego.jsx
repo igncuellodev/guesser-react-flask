@@ -10,6 +10,7 @@ export default function SalaDeJuego({
   nombreAnfitrion,
   idJugador,
   socket,
+  listaEmojis,
 }) {
   const [largoAnterior, setLargoAnterior] = useState(jugadores.length);
   const [abrirEmojis, setAbrirEmojis] = useState(false);
@@ -122,11 +123,19 @@ export default function SalaDeJuego({
         </div>
       </div>
 
+      <div>
+        <h3 className="text-zinc-200">Pistas emoji</h3>
+        {listaEmojis.map((emoji) => (
+          <span className="text-4xl">{emoji}</span>
+        ))}
+      </div>
+
       <div className=" h-fit flex flex-col justify-end items-end fixed bottom-0 right-0 p-10 gap-4">
         {abrirEmojis && (
           <div>
             <EmojiPicker
               colorScheme="dark"
+              previewConfig={{ showPreview: false }}
               onEmojiClick={(emojiData) =>
                 socket.emit("sala:emoji", emojiData.emoji)
               }
