@@ -28,6 +28,7 @@ export default function SalaView({
         jugadores={jugadores}
         nombreAnfitrion={nombreAnfitrion}
         idJugador={idJugador}
+        socket={socket}
       />
     );
   return (

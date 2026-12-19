@@ -8,8 +8,8 @@ export default function SalaDeJuego({
   jugadores,
   nombreAnfitrion,
   idJugador,
+  socket,
 }) {
-  const [cargando, setCargando] = useState(false);
   const [largoAnterior, setLargoAnterior] = useState(jugadores.length);
 
   const largoActual = jugadores.length;
@@ -67,6 +67,14 @@ export default function SalaDeJuego({
     }
   }, [jugadores.length]);
 
+  async function iniciarVotacion() {
+    socket.emit("sala:votar");
+  }
+
+  async function votar() {
+    socket.emit("sala:aprobar");
+  }
+
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
@@ -96,6 +104,11 @@ export default function SalaDeJuego({
               puntajeJugador={jugador.puntos}
               pantalladeljugador={idJugador}
               idJugador={jugador.id}
+              votacion={iniciarVotacion}
+              activarvotacion={jugador.votacion_activa}
+              votar={votar}
+              votos={jugador.votos.length}
+              jugadores={jugadores.length - 1}
             />
           ))}
         </div>

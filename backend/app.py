@@ -47,7 +47,7 @@ def sala():
         "estado": "Espera",
         "anfitrion": nombre,
         "ronda": 1,
-        "jugadores": [{"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0}]
+        "jugadores": [{"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0, "votacion_activa": False, "ya_pidio": False, "votos": []}]
     }
 
     salas[sala["codigo"]] = sala
@@ -61,7 +61,7 @@ def agregar_jugador(codigo):
     if codigo.lower().strip() in salas:
             data_unirse = request.get_json()
             nombre = data_unirse["nombre"]
-            salas[codigo.lower().strip()]["jugadores"].append({"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0})
+            salas[codigo.lower().strip()]["jugadores"].append({"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0, "votacion_activa": False, "ya_pidio": False, "votos": []})
             return salas[codigo.lower().strip()], 200
 
     if codigo.lower() not in salas:
@@ -88,8 +88,11 @@ def CambiarEstado(codigo):
 @app.patch("/api/salas/<codigo>/ronda")
 def AvanzarRonda(codigo):
     salas[codigo.lower().strip()]["ronda"] += 1
+    Identidadesjugadores(codigo)
     publicar_sala(codigo)
-    return Identidadesjugadores(codigo)
+
+    return salas[codigo.lower().strip()]
+
 
 
             
@@ -99,6 +102,8 @@ def AvanzarRonda(codigo):
 def AsignarIdentidades(codigo):
      Identidadesjugadores(codigo)
      publicar_sala(codigo)
+
+     return salas[codigo.lower().strip()]
 
 
 @app.patch("/api/salas/<codigo>/<id>/asignar-identidad")
@@ -154,6 +159,39 @@ def entrar_sala(data):
     return {"ok": True}
 
 
+@socketio.on("sala:votar")
+def votando():
+     conexion = conexiones[request.sid]
+     sala = salas[conexion["codigo"]]
+
+     for jugador in sala["jugadores"]:
+          if jugador["nombre"] == conexion["nombre"]:
+               if jugador["ya_pidio"] == True:
+                    return
+
+               jugador["votacion_activa"] = True
+               print(jugador["votacion_activa"])
+               jugador["ya_pidio"] = True
+               jugador["votos"] = []
+               publicar_sala(conexion["codigo"])
+
+
+@socketio.on("sala:aprobar")
+def aprobando():
+     conexion = conexiones[request.sid]
+     sala = salas[conexion["codigo"]]
+     for jugador in sala["jugadores"]:
+          if jugador["votacion_activa"] == True:
+               jugador["votos"].append(conexion["nombre"])
+               print("Esta funcionando el voto")
+               if len(jugador["votos"]) >= (len(sala["jugadores"]) // 2 ):
+                    jugador["puntos"] += 1
+                    jugador["votacion_activa"] = False
+               AvanzarRonda(conexion["codigo"])
+               publicar_sala(conexion["codigo"])
+     
+
+
 def publicar_sala(codigo):
     sala = salas.get(codigo)
     estado = {
@@ -166,7 +204,7 @@ def publicar_sala(codigo):
     
 
 if __name__ == "__main__":
-    socketio.run(app, debug=True)
+    app.run(debug=True)
 
 
 
