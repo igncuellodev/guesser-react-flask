@@ -69,7 +69,7 @@ export default function ListaJugadores({ sala, jugadores, anfitrion, socket }) {
                 )}
               </span>
 
-              {jugador.nombre === anfitrion && (
+              {jugador.nombre === sala.anfitrion && (
                 <span className="text-yellow-500 w-full flex justify-end">
                   ★ Anfitrión
                 </span>

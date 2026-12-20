@@ -29,7 +29,7 @@ export default function App() {
           <SalaView
             sala={sala}
             setSala={setSala}
-            nombreAnfitrion={nombreAnfitrion}
+            nombreAnfitrion={sala.anfitrion}
             idJugador={idJugador}
             borrarIdjugador={setIdJugador}
             socket={socket}

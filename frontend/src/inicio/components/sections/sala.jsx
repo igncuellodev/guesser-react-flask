@@ -14,6 +14,8 @@ export default function SalaView({
   const jugadores = sala.jugadores;
   const [enlaceCopiado, setEnlaceCopiado] = useState(false);
 
+  const jugadorActual = jugadores.find((jugador) => idJugador === jugador.id);
+
   useEffect(() => {
     socket.on("sala:estado", (estado) => {
       setSala(estado);
@@ -54,12 +56,12 @@ export default function SalaView({
           <ListaJugadores
             sala={sala}
             jugadores={jugadores}
-            anfitrion={nombreAnfitrion}
+            anfitrion={jugadorActual.nombre === sala.anfitrion}
             socket={socket}
           />
         </div>
 
-        {nombreAnfitrion === sala.anfitrion ? (
+        {jugadorActual.nombre === sala.anfitrion ? (
           <div className="w-full flex flex-col border border-zinc-800 bg-zinc-900 p-10 rounded-2xl">
             <h2 className="w-full flex mb-10 text-zinc-300 text-2xl">
               Configuración de la partida
