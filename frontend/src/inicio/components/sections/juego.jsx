@@ -137,15 +137,17 @@ export default function SalaDeJuego({
           ))}
         </div>
       </div>
-      <div>
-        <h3 className="text-zinc-200">Pistas emoji</h3>
-        {listaEmojis.map((emoji) => (
-          <span className="text-4xl">{emoji}</span>
-        ))}
+      <div className="max-w-5xl w-full mb-20 flex flex-col bg-zinc-900 p-12 border border-zinc-800 gap-8 rounded-2xl">
+        <h3 className="text-zinc-200 text-xl">Pistas emoji</h3>
+        <div className="grid grid-cols-20 gap-4">
+          {listaEmojis.map((emoji) => (
+            <span className="text-4xl">{emoji}</span>
+          ))}
+        </div>
       </div>
       <div className=" h-fit flex flex-col justify-end items-end fixed bottom-0 right-0 p-10 gap-4">
         {abrirEmojis && (
-          <div>
+          <div className="animate-[animacionabrir_0.2s_ease-out]">
             <EmojiPicker
               colorScheme="dark"
               previewConfig={{ showPreview: false }}
@@ -157,15 +159,15 @@ export default function SalaDeJuego({
         )}
 
         <button
-          className="bg-zinc-800 border border-zinc-700 px-6 py-2 rounded-full text-zinc-300"
+          className="bg-zinc-800 border border-zinc-700 transition-all ease-in px-6 py-2 rounded-full text-zinc-300 cursor-pointer hover:scale-105 hover:bg-zinc-900"
           onClick={() => setAbrirEmojis(!abrirEmojis)}
         >
           Pista con emojis 😀
         </button>
       </div>
       {enlaceCopiado && (
-        <div className="fixed bottom-0 p-10">
-          <h3 className=" bg-zinc-800 border border-zinc-700 px-6 py-2 rounded-full text-zinc-300">
+        <div className="fixed bottom-0 p-10 animate-[mensajeconfirmacion_0.2s_ease-out]">
+          <h3 className=" bg-green-800 border border-green-600 px-6 py-2 rounded-full text-zinc-300">
             Enlace copiado correctamente
           </h3>
         </div>

@@ -37,7 +37,7 @@ def Identidadesjugadores(codigo):
 @app.get("/")
 def inicio():
     return "La API se encuentra en /api/salas"
-
+                 
 @app.post("/api/salas")
 def sala():
     data_del_form = request.get_json()
