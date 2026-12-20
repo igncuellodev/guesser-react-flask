@@ -4,13 +4,7 @@ import LobbyNavbar from "../navigations/lobby-nav";
 import ModeSelection from "../selections/mode-selection";
 import SalaDeJuego from "./juego";
 
-export default function SalaView({
-  sala,
-  setSala,
-  nombreAnfitrion,
-  idJugador,
-  socket,
-}) {
+export default function SalaView({ sala, setSala, idJugador, socket }) {
   const jugadores = sala.jugadores;
   const [enlaceCopiado, setEnlaceCopiado] = useState(false);
 
@@ -37,7 +31,7 @@ export default function SalaView({
         sala={sala}
         setSala={setSala}
         jugadores={jugadores}
-        nombreAnfitrion={nombreAnfitrion}
+        nombreAnfitrion={jugadorActual.nombre}
         idJugador={idJugador}
         socket={socket}
         listaEmojis={sala.emojis}

@@ -121,6 +121,7 @@ export default function SalaDeJuego({
           {jugadores.map((jugador) => (
             <CardJugador
               key={jugador.id}
+              sala={sala}
               nombre={jugador.nombre}
               identidadJugador={jugador.identidad}
               puntajeJugador={jugador.puntos}
@@ -128,11 +129,13 @@ export default function SalaDeJuego({
               idJugador={jugador.id}
               votacion={iniciarVotacion}
               activarvotacion={jugador.votacion_activa}
+              nombreanfitrion={nombreAnfitrion}
               votar={votar}
               votos={jugador.votos.length}
               jugadores={jugadores.length - 1}
               yapidio={jugador.ya_pidio}
               cancelarVotacion={cancelarVoto}
+              socket={socket}
             />
           ))}
         </div>

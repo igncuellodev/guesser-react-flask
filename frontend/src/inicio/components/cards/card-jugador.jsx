@@ -1,6 +1,7 @@
 import desconocido from "../../../assets/desconocido.svg";
 export default function CardJugador({
   nombre,
+  sala,
   identidadJugador,
   puntajeJugador,
   pantalladeljugador,
@@ -12,6 +13,8 @@ export default function CardJugador({
   jugadores,
   yapidio,
   cancelarVotacion,
+  nombreanfitrion,
+  socket,
 }) {
   return (
     <div className="bg-zinc-900 px-4 pb-4 border border-zinc-800 rounded-2xl min-h-115">
@@ -83,6 +86,18 @@ export default function CardJugador({
           </div>
         )}
       </div>
+
+      {nombreanfitrion === sala.anfitrion && nombre !== sala.anfitrion && (
+        <div className="mt-4 flex flex-col gap-3">
+          <hr className="border-none bg-zinc-800 h-px" />
+          <button
+            className="border border-zinc-700 bg-zinc-800 text-zinc-300 w-full px-6 py-3 rounded-lg cursor-pointer hover:bg-zinc-950 transition ease-in hover:scale-104"
+            onClick={() => socket.emit("sala:anfitrionchange", idJugador)}
+          >
+            Hacer Anfitrion
+          </button>
+        </div>
+      )}
     </div>
   );
 }
