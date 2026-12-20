@@ -16,7 +16,7 @@ export default function LobbyNavbar({ sala, setSala, copiarEnlace }) {
                 navigator.clipboard.writeText(urlSala);
                 copiarEnlace(true);
               }}
-              className="bg-zinc-900 border border-zinc-800 rounded-lg py-1 px-4 text-zinc-300 cursor-pointer hover:bg-zinc-800 transition ease-in hover:scale-104"
+              className="bg-zinc-900 border border-zinc-800 rounded-lg py-1 px-4 text-zinc-300 cursor-pointer hover:bg-zinc-800 transition ease-in hover:scale-102"
             >
               Copiar enlace
             </button>

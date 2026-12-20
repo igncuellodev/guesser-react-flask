@@ -55,6 +55,7 @@ export default function SalaView({
             sala={sala}
             jugadores={jugadores}
             anfitrion={nombreAnfitrion}
+            socket={socket}
           />
         </div>
 

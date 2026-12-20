@@ -223,7 +223,18 @@ def enviar_emojis(emoji):
      publicar_sala(conexion["codigo"])
 
      print(sala)
-     
+
+
+@socketio.on("sala:anfitrionchange")
+def cambiar_anfitrion(id_nuevoanfitrion):
+     conexion = conexiones[request.sid]
+     sala = salas[conexion["codigo"]]
+
+     for jugador in sala["jugadores"]:
+          if jugador["id"] == id_nuevoanfitrion:
+               sala["anfitrion"] = jugador["nombre"]
+
+     publicar_sala(conexion["codigo"])
 
 
 def publicar_sala(codigo):

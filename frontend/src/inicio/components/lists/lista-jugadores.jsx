@@ -1,4 +1,4 @@
-export default function ListaJugadores({ sala, jugadores, anfitrion }) {
+export default function ListaJugadores({ sala, jugadores, anfitrion, socket }) {
   async function quitarJugador(e, id, jugador) {
     e.preventDefault();
 
@@ -37,19 +37,30 @@ export default function ListaJugadores({ sala, jugadores, anfitrion }) {
                 </span>
 
                 {anfitrion && jugador.nombre !== sala.anfitrion ? (
-                  <div className="flex w-full justify-between">
+                  <div className="flex w-full justify-between items-center">
                     <p className=" text-white font-bold text-lg">
                       {jugador.nombre}
                     </p>
-                    <button
-                      value={jugador.id}
-                      className="bg-red-500 px-4 rounded text-white hover:bg-red-800 transition-all duration-300 cursor-pointer"
-                      onClick={(e) =>
-                        quitarJugador(e, jugador.id, jugador.nombre)
-                      }
-                    >
-                      Sacar
-                    </button>
+
+                    <div className="flex gap-4">
+                      <button
+                        onClick={() =>
+                          socket.emit("sala:anfitrionchange", jugador.id)
+                        }
+                        className="border border-zinc-700 bg-zinc-800 text-zinc-300 px-6 py-2 rounded-lg cursor-pointer hover:bg-zinc-950 transition ease-in hover:scale-104"
+                      >
+                        Dar Anfitrión
+                      </button>
+                      <button
+                        value={jugador.id}
+                        className="bg-red-500 px-4 rounded text-white hover:bg-red-800 transition-all duration-300 cursor-pointer"
+                        onClick={(e) =>
+                          quitarJugador(e, jugador.id, jugador.nombre)
+                        }
+                      >
+                        Sacar
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <p className=" text-white font-bold text-lg">
