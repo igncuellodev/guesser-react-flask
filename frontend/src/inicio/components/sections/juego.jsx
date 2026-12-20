@@ -14,6 +14,7 @@ export default function SalaDeJuego({
 }) {
   const [largoAnterior, setLargoAnterior] = useState(jugadores.length);
   const [abrirEmojis, setAbrirEmojis] = useState(false);
+  const [enlaceCopiado, setEnlaceCopiado] = useState(false);
 
   const largoActual = jugadores.length;
   async function SiguienteRonda(e) {
@@ -82,10 +83,24 @@ export default function SalaDeJuego({
     socket.emit("sala:cancelar");
   }
 
+  useEffect(() => {
+    if (enlaceCopiado === true) {
+      setTimeout(() => {
+        setEnlaceCopiado(false);
+      }, 1600);
+    }
+  });
+
+  console.log(enlaceCopiado);
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
-        <LobbyNavbar sala={sala} setSala={setSala} />;
+        <LobbyNavbar
+          sala={sala}
+          setSala={setSala}
+          copiarEnlace={setEnlaceCopiado}
+        />
+        ;
         <div className="w-full flex justify-between gap-4 flex-col sm:flex-row">
           <h2 className="text-white text-xl bg-zinc-900 border border-zinc-800 px-6 py-2 rounded-xl">
             Ronda {sala.ronda}
@@ -122,14 +137,12 @@ export default function SalaDeJuego({
           ))}
         </div>
       </div>
-
       <div>
         <h3 className="text-zinc-200">Pistas emoji</h3>
         {listaEmojis.map((emoji) => (
           <span className="text-4xl">{emoji}</span>
         ))}
       </div>
-
       <div className=" h-fit flex flex-col justify-end items-end fixed bottom-0 right-0 p-10 gap-4">
         {abrirEmojis && (
           <div>
@@ -150,6 +163,13 @@ export default function SalaDeJuego({
           Pista con emojis 😀
         </button>
       </div>
+      {enlaceCopiado && (
+        <div className="fixed bottom-0 p-10">
+          <h3 className=" bg-zinc-800 border border-zinc-700 px-6 py-2 rounded-full text-zinc-300">
+            Enlace copiado correctamente
+          </h3>
+        </div>
+      )}
     </section>
   );
 }
