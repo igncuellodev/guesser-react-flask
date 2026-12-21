@@ -1,6 +1,7 @@
 import LobbyNavbar from "../navigations/lobby-nav";
 import CardJugador from "../cards/card-jugador";
 import EmojiPicker from "emoji-picker-react";
+import LeaderBoard from "./leaderboard";
 import { useEffect, useState } from "react";
 
 export default function SalaDeJuego({
@@ -15,6 +16,7 @@ export default function SalaDeJuego({
   const [largoAnterior, setLargoAnterior] = useState(jugadores.length);
   const [abrirEmojis, setAbrirEmojis] = useState(false);
   const [enlaceCopiado, setEnlaceCopiado] = useState(false);
+  const [terminarPartida, setTerminarPartida] = useState(false);
 
   const largoActual = jugadores.length;
   async function SiguienteRonda(e) {
@@ -92,6 +94,8 @@ export default function SalaDeJuego({
   });
 
   console.log(enlaceCopiado);
+
+  if (terminarPartida) return <LeaderBoard sala={sala} />;
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
@@ -166,6 +170,15 @@ export default function SalaDeJuego({
           onClick={() => setAbrirEmojis(!abrirEmojis)}
         >
           Pista con emojis 😀
+        </button>
+      </div>
+
+      <div>
+        <button
+          className="button-base"
+          onClick={() => setTerminarPartida(true)}
+        >
+          Terminar partida
         </button>
       </div>
       {enlaceCopiado && (
