@@ -24,7 +24,6 @@ export default function App() {
         {!sala && (
           <h1 className="text-white text-center font-bold text-6xl">Guesser</h1>
         )}
-
         {sala ? (
           <SalaView
             sala={sala}
