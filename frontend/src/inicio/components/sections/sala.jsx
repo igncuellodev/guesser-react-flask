@@ -3,6 +3,7 @@ import ListaJugadores from "../lists/lista-jugadores";
 import LobbyNavbar from "../navigations/lobby-nav";
 import ModeSelection from "../selections/mode-selection";
 import SalaDeJuego from "./juego";
+import LeaderBoard from "./leaderboard";
 
 export default function SalaView({ sala, setSala, idJugador, socket }) {
   const jugadores = sala.jugadores;
@@ -24,6 +25,9 @@ export default function SalaView({ sala, setSala, idJugador, socket }) {
       }, 1600);
     }
   });
+
+  if (sala.estado === "final")
+    return <LeaderBoard sala={sala} setSala={setSala} />;
 
   if (sala.estado === "Jugando")
     return (

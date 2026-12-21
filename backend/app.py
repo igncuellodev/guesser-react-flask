@@ -237,6 +237,15 @@ def cambiar_anfitrion(id_nuevoanfitrion):
      publicar_sala(conexion["codigo"])
 
 
+@socketio.on("sala:terminarpartida")
+def terminar_partida():
+     conexion = conexiones[request.sid]
+     sala = salas[conexion["codigo"]]
+
+     sala["estado"] = "final"
+     publicar_sala(conexion["codigo"])
+
+
 def publicar_sala(codigo):
     sala = salas.get(codigo)
     estado = {

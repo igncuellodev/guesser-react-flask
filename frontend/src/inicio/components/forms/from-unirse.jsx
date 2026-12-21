@@ -38,7 +38,7 @@ export default function FormUnirse({
   return (
     <div className="w-full">
       <form
-        className="flex flex-col mt-12 items-center justify-center gap- w-full4"
+        className="flex flex-col mt-12 items-center justify-center w-full4"
         onSubmit={(e) => unirseSala(e)}
       >
         <div className="flex flex-col gap-2 w-full">

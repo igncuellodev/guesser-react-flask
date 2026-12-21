@@ -16,7 +16,6 @@ export default function SalaDeJuego({
   const [largoAnterior, setLargoAnterior] = useState(jugadores.length);
   const [abrirEmojis, setAbrirEmojis] = useState(false);
   const [enlaceCopiado, setEnlaceCopiado] = useState(false);
-  const [terminarPartida, setTerminarPartida] = useState(false);
 
   const largoActual = jugadores.length;
   async function SiguienteRonda(e) {
@@ -95,7 +94,7 @@ export default function SalaDeJuego({
 
   console.log(enlaceCopiado);
 
-  if (terminarPartida) return <LeaderBoard sala={sala} />;
+  if (sala.estado === "final") return <LeaderBoard sala={sala} />;
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
@@ -176,7 +175,7 @@ export default function SalaDeJuego({
       <div>
         <button
           className="button-base"
-          onClick={() => setTerminarPartida(true)}
+          onClick={() => socket.emit("sala:terminarpartida")}
         >
           Terminar partida
         </button>
