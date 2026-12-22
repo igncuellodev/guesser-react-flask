@@ -94,7 +94,6 @@ export default function SalaDeJuego({
 
   console.log(enlaceCopiado);
 
-  if (sala.estado === "final") return <LeaderBoard sala={sala} />;
   return (
     <section className="w-full min-h-screen flex flex-col items-center px-10">
       <div className="flex flex-col text-center w-full max-w-5xl py-10 gap-6">
@@ -103,10 +102,10 @@ export default function SalaDeJuego({
           setSala={setSala}
           copiarEnlace={setEnlaceCopiado}
         />
-        ;
+
         <div className="w-full flex justify-between gap-4 flex-col sm:flex-row">
           <h2 className="text-white text-xl bg-zinc-900 border border-zinc-800 px-6 py-2 rounded-xl">
-            Ronda {sala.ronda}
+            Ronda {sala.ronda} {sala.limite}
           </h2>
           {nombreAnfitrion === sala.anfitrion && (
             <button

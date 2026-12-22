@@ -1,0 +1,99 @@
+{
+  "simpsons": [
+    {
+      "nombre": "Homero Simpson",
+      "imagen_url": "https://hips.hearstapps.com/hmg-prod/images/simpsonshomerarbusto-66b9fb43a9425.jpg?crop=0.697xw:0.753xh;0.218xw,0.109xh&resize=1200:*"
+    },
+    {
+      "nombre": "Marge Simpson",
+      "imagen_url": "https://static.wikia.nocookie.net/simpsons/images/c/c2/Profile_-_Marge_Simpson.png/revision/latest?cb=20250406075030"
+    },
+    {
+      "nombre": "Bart Simpson",
+      "imagen_url": "https://static.wikia.nocookie.net/simpsons/images/0/0a/Profile_-_Bart_Simpson.png/revision/latest?cb=20250301184943"
+    },
+
+    {
+      "nombre": "Lisa Simpson",
+      "imagen_url": "https://static.wikia.nocookie.net/lossimpson/images/a/a8/Lisa.jpg/revision/latest?cb=20131027072334&path-prefix=es"
+    },
+    {
+      "nombre": "Maggie Simpson",
+      "imagen_url": "https://static.wikia.nocookie.net/simpsons/images/0/06/S26E07_Blazed_and_Confused_-_Maggie.png/revision/latest/scale-to-width-down/1000?cb=20250731065704"
+    },
+
+    {
+      "nombre": "Milhouse",
+      "imagen_url": "https://static.wikia.nocookie.net/simpsons/images/5/59/S22E20_Homer_Scissorhands_-_Milhouse.png/revision/latest/scale-to-width-down/1000?cb=20250719232847"
+    },
+
+    {
+      "nombre": "Ned Flanders",
+      "imagen_url": "https://static.wikia.nocookie.net/simpsons/images/1/11/Profile_-_Ned_Flanders.png/revision/latest/thumbnail/width/360/height/450?cb=20250330031200"
+    },
+
+    {
+      "nombre": "Apu",
+      "imagen_url": "https://static.wikia.nocookie.net/simpsons/images/6/6e/Profile_-_Apu_Nahasapeemapetilon.png/revision/latest?cb=20250307004048"
+    },
+
+    {
+      "nombre": "Abe Simpson",
+      "imagen_url": "https://static.wikia.nocookie.net/simpsons/images/d/d9/Profile_-_Abe_Simpson_II.png/revision/latest?cb=20250301185840"
+    },
+
+    {
+      "nombre": "Nelson",
+      "imagen_url": "https://static.wikia.nocookie.net/simpsons/images/0/0c/S35E03_McMansion_%26_Wife_-_Nelson.png/revision/latest/scale-to-width-down/1000?cb=20250722150507"
+    }
+  ],
+
+  "jugadoresnba": [
+    {
+      "nombre": "Michael Jordan",
+      "imagen_url": "https://legacymedia.sportsplatform.io/image/upload/x_0,y_130,w_1800,h_1200,c_crop/v1708197167/m10fagwsxkdsuxt1z9hu.jpg?w=2560"
+    },
+    {
+      "nombre": "Kevin Garnett",
+      "imagen_url": "https://static01.nyt.com/images/2013/01/24/sports/GARNETT-1/GARNETT-1-articleLarge-v2.jpg?quality=75&auto=avif&disable=upscale"
+    },
+    {
+      "nombre": "Kobe Bryant",
+      "imagen_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Kobe_Bryant_Dec_2014.jpg/1280px-Kobe_Bryant_Dec_2014.jpg"
+    },
+
+    {
+      "nombre": "Jayson Tatum",
+      "imagen_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Jayson_Tatum_%2851839569977%29_%28cropped%29.jpg"
+    },
+    {
+      "nombre": "Dennis Rodman",
+      "imagen_url": "https://i.ebayimg.com/images/g/rfIAAOSw8j9eogEL/s-l1200.jpg"
+    },
+
+    {
+      "nombre": "Lebron James",
+      "imagen_url": "https://i.guim.co.uk/img/media/4570fbdf4a8e528a5cb951f3b48f9afe3f7568a7/0_159_3385_2030/master/3385.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=144196910005feeb238772894e670a6f"
+    },
+
+    {
+      "nombre": "Ray Allen",
+      "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrHl5_Q5_hCBzUGmhwjCpm74H8JlK_kUAKY9rTuaSZtN4v7iHaZ3V-CkQB&s=10"
+    },
+
+    {
+      "nombre": "Larry Bird",
+      "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSnGo97z1T-RS0HhYgV5-89T2uko3G16ASJrunKfgyCxvyMIVhIBhNbQc&s=10"
+    },
+
+    {
+      "nombre": "Luka Doncic",
+      "imagen_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqLvyBedx1JMoY1_Ab5kvGp2d5AueBVlh7P6gy9jbCsADWlPy4STf5e12O&s=10"
+    },
+
+    {
+      "nombre": "Dwayne Wade",
+      "imagen_url": "https://cdn.britannica.com/16/242516-050-A1C02D79/Dwyane-Wade-Miami-Heat-2015.jpg"
+    }
+  ]
+}
