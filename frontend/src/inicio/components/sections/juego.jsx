@@ -172,12 +172,14 @@ export default function SalaDeJuego({
       </div>
 
       <div>
-        <button
-          className="button-base"
-          onClick={() => socket.emit("sala:terminarpartida")}
-        >
-          Terminar partida
-        </button>
+        {nombreAnfitrion === sala.anfitrion && (
+          <button
+            className="button-base px-8 mb-10"
+            onClick={() => socket.emit("sala:terminarpartida")}
+          >
+            Terminar partida
+          </button>
+        )}
       </div>
       {enlaceCopiado && (
         <div className="fixed bottom-0 p-10 animate-[mensajeconfirmacion_0.2s_ease-out]">

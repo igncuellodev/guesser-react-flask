@@ -1,4 +1,5 @@
 import ModeSelection2 from "../selections/mode-selection2";
+import { useState } from "react";
 
 export default function FormCrear({
   sala,
@@ -8,12 +9,14 @@ export default function FormCrear({
   guardarIdJugador,
   socket,
 }) {
+  const [personajes, setPersonajes] = useState("");
+
   async function crearSala(e) {
     e.preventDefault();
     const respuesta = await fetch("http://127.0.0.1:5000/api/salas", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nombre }),
+      body: JSON.stringify({ nombre, personajes }),
     });
     const datos = await respuesta.json();
     if (respuesta.ok) {
@@ -43,7 +46,7 @@ export default function FormCrear({
             onChange={(e) => nombreCrear(e.target.value)}
           />
         </div>
-        <ModeSelection2 />
+        <ModeSelection2 setPersonajes={setPersonajes} />
         <button className="button-base-100">Crear sala</button>
       </form>
     </div>
