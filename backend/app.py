@@ -4,7 +4,7 @@ import secrets
 import json
 import random
 from flask_socketio import (SocketIO, join_room)
-from datetime import datetime, timedelta, timezone
+
 
 app = Flask(__name__)
 
@@ -23,11 +23,18 @@ salas = {}
 conexiones = {}
 
 def Identidadesjugadores(codigo):
-        with open("identidades.json", "r", encoding="utf-8") as archivo_identidades:
+        with open("identidades2.json", "r", encoding="utf-8") as archivo_identidades:
                     identidades = json.load(archivo_identidades)
+
+                    if salas[codigo.lower().strip()]["personajes"] == "Simpsons":
+                         identidadesseleccionadas = identidades["Simpsons"]
+
+                    elif salas[codigo.lower().strip()]["personajes"] == "JugadoresNBA":
+                         identidadesseleccionadas = identidades["JugadoresNBA"]
+
                     for jugador in salas[codigo.lower().strip()]["jugadores"]:
-                         identidad_random = random.choice(identidades)
-                         identidades.remove(identidad_random)
+                         identidad_random = random.choice(identidadesseleccionadas)
+                         identidadesseleccionadas.remove(identidad_random)
                          jugador["identidad"] = identidad_random
             
         return salas[codigo.lower().strip()]
@@ -43,10 +50,13 @@ def inicio():
 def sala():
     data_del_form = request.get_json()
     nombre = data_del_form["nombre"]
+    personajes = data_del_form["personajes"]
+    print(personajes)
     sala = {
         "codigo": secrets.token_hex(2),
         "estado": "Espera",
         "anfitrion": nombre,
+        "personajes": personajes,
         "ronda": 1,
         "emojis": [],
         "jugadores": [{"id":secrets.token_hex(1), "nombre": nombre, "identidad": "Por definir", "puntos": 0, "votacion_activa": False, "ya_pidio": False, "ya_voto": False, "votos": []}]
@@ -83,6 +93,9 @@ def traer_jugadores(codigo):
 
 @app.patch("/api/salas/<codigo>")
 def CambiarEstado(codigo):
+    data_seleccion = request.get_json()
+    personajes = data_seleccion["personajes"]
+    salas[codigo.lower().strip()]["personajes"] = personajes
     salas[codigo.lower().strip()]["estado"] = "Jugando"
     publicar_sala(codigo)
     return salas[codigo.lower().strip()]
@@ -119,15 +132,20 @@ def AsignarIdentidades(codigo):
 @app.patch("/api/salas/<codigo>/<id>/asignar-identidad")
 def AsignarIdentidadNuevoJugador(codigo, id):
      print("Asignando identidad al jugador:", id)
-     with open("identidades.json", "r", encoding="utf-8") as archivo_identidades:
+     with open("identidades2.json", "r", encoding="utf-8") as archivo_identidades:
           identidades = json.load(archivo_identidades)
+          if salas[codigo.lower().strip()]["personajes"] == "Simpsons":
+               identidadesseleccionadas = identidades["Simpsons"]
+
+          elif salas[codigo.lower().strip()]["personajes"] == "JugadoresNBA":
+               identidadesseleccionadas = identidades["JugadoresNBA"]
           sala_jugador = salas[codigo.lower().strip()]["jugadores"]
 
           for jugador in sala_jugador:
-                if jugador["identidad"] in identidades:
-                   identidades.remove(jugador["identidad"])
+                if jugador["identidad"] in identidadesseleccionadas:
+                   identidadesseleccionadas.remove(jugador["identidad"])
 
-          identidad_random = random.choice(identidades)
+          identidad_random = random.choice(identidadesseleccionadas)
 
           print("Identidad asignada:", identidad_random)
 

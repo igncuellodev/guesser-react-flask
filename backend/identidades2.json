@@ -1,5 +1,5 @@
 {
-  "simpsons": [
+  "Simpsons": [
     {
       "nombre": "Homero Simpson",
       "imagen_url": "https://hips.hearstapps.com/hmg-prod/images/simpsonshomerarbusto-66b9fb43a9425.jpg?crop=0.697xw:0.753xh;0.218xw,0.109xh&resize=1200:*"
@@ -48,7 +48,7 @@
     }
   ],
 
-  "jugadoresnba": [
+  "JugadoresNBA": [
     {
       "nombre": "Michael Jordan",
       "imagen_url": "https://legacymedia.sportsplatform.io/image/upload/x_0,y_130,w_1800,h_1200,c_crop/v1708197167/m10fagwsxkdsuxt1z9hu.jpg?w=2560"
