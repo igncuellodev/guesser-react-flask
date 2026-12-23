@@ -31,7 +31,7 @@ export default function LeaderBoard({ sala, setSala }) {
       <div className=" mt-10 w-full max-w-120 bg-zinc-900 p-10 rounded-3xl border border-zinc-800">
         {empate && (
           <div className="w-full mb-10 flex justify-center items-center">
-            <h2 className="text-3xl">Empate!</h2>
+            <h2 className="text-3xl text-zinc-300">Empate!</h2>
           </div>
         )}
         {activar && (
