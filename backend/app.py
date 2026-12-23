@@ -234,11 +234,20 @@ def cancelar():
 
 
 @socketio.on("sala:emoji")
-def enviar_emojis(emoji):
+def enviar_emojis(emoji, idjugador):
      conexion = conexiones[request.sid]
      sala = salas[conexion["codigo"]]
 
-     sala["emojis"].append(emoji)
+     for jugador in sala["jugadores"]:
+          if jugador["id"] == idjugador:
+                 print(idjugador)
+                 print(jugador["id"])
+                 nombre = jugador["nombre"]
+
+
+     envioemoji = {"id":secrets.token_hex(4) ,"emoji": emoji, "jugador": nombre}
+
+     sala["emojis"].append(envioemoji)
      publicar_sala(conexion["codigo"])
 
      print(sala)

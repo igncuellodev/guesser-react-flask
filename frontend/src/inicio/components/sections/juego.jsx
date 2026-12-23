@@ -144,9 +144,15 @@ export default function SalaDeJuego({
       </div>
       <div className="max-w-5xl w-full mb-20 flex flex-col bg-zinc-900 p-12 border border-zinc-800 gap-8 rounded-2xl">
         <h3 className="text-zinc-200 text-xl">Pistas emoji</h3>
-        <div className="grid grid-cols-20 gap-4">
+        <div className="grid grid-cols-10 gap-10 h-fit">
           {listaEmojis.map((emoji) => (
-            <span className="text-4xl">{emoji}</span>
+            <span
+              key={emoji.id}
+              className="text-4xl flex flex-col items-center justify-center gap-4"
+            >
+              {emoji.emoji}{" "}
+              <p className="text-[16px] text-zinc-300">{emoji.jugador}</p>
+            </span>
           ))}
         </div>
       </div>
@@ -156,9 +162,9 @@ export default function SalaDeJuego({
             <EmojiPicker
               colorScheme="dark"
               previewConfig={{ showPreview: false }}
-              onEmojiClick={(emojiData) =>
-                socket.emit("sala:emoji", emojiData.emoji)
-              }
+              onEmojiClick={(emojiData) => {
+                socket.emit("sala:emoji", emojiData.emoji, idJugador);
+              }}
             />
           </div>
         )}
