@@ -4,17 +4,36 @@ import ThirdPlace from "../leaderboards-podium/third-place";
 
 export default function LeaderBoard({ sala, setSala }) {
   let activar = true;
+  let empate = false;
   const jugadoresOrdenados = sala.jugadores.toSorted(
     (a, b) => b.puntos - a.puntos,
+  );
+
+  const puntajeJugador1 = jugadoresOrdenados[0].puntos;
+
+  const buscarEmpate = jugadoresOrdenados.filter(
+    (jugador) => jugador.puntos === puntajeJugador1,
   );
 
   if (jugadoresOrdenados.length < 2) {
     activar = false;
   }
 
+  if (buscarEmpate.length >= 2) {
+    empate = true;
+    activar = false;
+  }
+
+  console.log(buscarEmpate);
+
   return (
     <section className="w-full flex items-center justify-center">
       <div className=" mt-10 w-full max-w-120 bg-zinc-900 p-10 rounded-3xl border border-zinc-800">
+        {empate && (
+          <div className="w-full mb-10 flex justify-center items-center">
+            <h2 className="text-3xl">Empate!</h2>
+          </div>
+        )}
         {activar && (
           <div className="grid grid-cols-3 w-full mb-28 relative">
             <SecondPlace
