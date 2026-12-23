@@ -8,8 +8,8 @@ import LeaderBoard from "./leaderboard";
 export default function SalaView({ sala, setSala, idJugador, socket }) {
   const jugadores = sala.jugadores;
   const [enlaceCopiado, setEnlaceCopiado] = useState(false);
-
   const jugadorActual = jugadores.find((jugador) => idJugador === jugador.id);
+  const sesionActual = { codigo: sala.codigo, idjugador: idJugador };
 
   useEffect(() => {
     socket.on("sala:estado", (estado) => {
@@ -25,6 +25,10 @@ export default function SalaView({ sala, setSala, idJugador, socket }) {
       }, 1600);
     }
   });
+
+  useEffect(() => {
+    localStorage.setItem("partida", JSON.stringify(sesionActual));
+  }, [sala]);
 
   if (sala.estado === "final")
     return <LeaderBoard sala={sala} setSala={setSala} />;

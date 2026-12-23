@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FormCrear from "./inicio/components/forms/form-crear";
 import FormUnirse from "./inicio/components/forms/from-unirse";
 import ActionSlection from "./inicio/components/selections/action-selection";
@@ -17,6 +17,35 @@ export default function App() {
   const [nombreJugador, setNombreJugador] = useState("");
   const [idJugador, setIdJugador] = useState("");
   const [creaPartida, setCrearPartida] = useState(true);
+  const [elementoParseado, setElemento] = useState("");
+
+  const reanudarpartida = localStorage.getItem("partida");
+
+  useEffect(() => {
+    if (reanudarpartida !== null) {
+      setElemento(JSON.parse(reanudarpartida));
+    }
+  }, [reanudarpartida]);
+
+  useEffect(() => {
+    if (elementoParseado) {
+      setIdJugador(elementoParseado.idjugador);
+      fetch(
+        `http://127.0.0.1:5000/api/salas/${elementoParseado.codigo}/jugadores`,
+      )
+        .then((response) => response.json())
+        .then((data) => {
+          setSala(data);
+          const nombre = data.jugadores.find(
+            (jugador) => elementoParseado.idjugador === jugador.id,
+          ).nombre;
+          socket.emit("sala:entrar", {
+            codigo: elementoParseado.codigo,
+            nombre: nombre,
+          });
+        });
+    }
+  }, [elementoParseado]);
 
   return (
     <section className="app-wrapper">
