@@ -1,43 +1,40 @@
-import First from "../../../assets/1st.svg";
-import Second from "../../../assets/2nd.svg";
-import Third from "../../../assets/3rd.svg";
+import FirstPlace from "../leaderboards-podium/first-place";
+import SecondPlace from "../leaderboards-podium/second-place";
+import ThirdPlace from "../leaderboards-podium/third-place";
 
 export default function LeaderBoard({ sala, setSala }) {
+  let activar = true;
   const jugadoresOrdenados = sala.jugadores.toSorted(
     (a, b) => b.puntos - a.puntos,
   );
+
+  if (jugadoresOrdenados.length < 2) {
+    activar = false;
+  }
+
   return (
     <section className="w-full flex items-center justify-center">
       <div className=" mt-10 w-full max-w-120 bg-zinc-900 p-10 rounded-3xl border border-zinc-800">
-        <div className="grid grid-cols-3 w-full mb-28 relative">
-          <article className="flex justify-center">
-            <div className="w-full flex flex-col items-center gap-2 absolute top-10">
-              <img className="w-20" src={Second} alt="" />
-              <p className="text-xl text-zinc-300">
-                {jugadoresOrdenados[1] ? jugadoresOrdenados[1].nombre : "-"}
-              </p>
-            </div>
-          </article>
+        {activar && (
+          <div className="grid grid-cols-3 w-full mb-28 relative">
+            <SecondPlace
+              jugador={
+                jugadoresOrdenados[1] ? jugadoresOrdenados[1].nombre : "-"
+              }
+            />
+            <FirstPlace
+              jugador={
+                jugadoresOrdenados[0] ? jugadoresOrdenados[0].nombre : "-"
+              }
+            />
+            <ThirdPlace
+              jugador={
+                jugadoresOrdenados[2] ? jugadoresOrdenados[2].nombre : "-"
+              }
+            />
+          </div>
+        )}
 
-          <article className="flex justify-center">
-            <div className="w-full flex flex-col items-center gap-2">
-              <img className="w-20" src={First} alt="" />
-              <p className="text-2xl text-zinc-300">
-                {jugadoresOrdenados[0].nombre}
-              </p>
-            </div>
-          </article>
-
-          <article className="flex justify-center">
-            <div className="w-full flex flex-col items-center gap-2 absolute top-12">
-              <img className="w-20" src={Third} alt="" />
-              <p className="text-lg text-zinc-300">
-                {" "}
-                {jugadoresOrdenados[2] ? jugadoresOrdenados[2].nombre : "-"}
-              </p>
-            </div>
-          </article>
-        </div>
         <table className="w-full">
           <thead>
             <tr className="border-b border-zinc-800">

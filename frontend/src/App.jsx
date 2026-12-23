@@ -17,7 +17,6 @@ export default function App() {
   const [nombreJugador, setNombreJugador] = useState("");
   const [idJugador, setIdJugador] = useState("");
   const [creaPartida, setCrearPartida] = useState(true);
-  const [personajes, setPersonajes] = useState("");
 
   return (
     <section className="app-wrapper">
